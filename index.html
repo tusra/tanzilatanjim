@@ -1,0 +1,2319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanzila Tanjim — Audit Analytics & Advisory Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ====================================================
+   DESIGN TOKENS & RESET
+==================================================== */
+:root {
+  --bg: #FFFFFF;
+  --primary: #111827;
+  --secondary: #374151;
+  --accent: #2563EB;
+  --accent-dark: #1D4ED8;
+  --accent-light: #EFF6FF;
+  --success: #059669;
+  --success-light: #ECFDF5;
+  --warning: #D97706;
+  --warning-light: #FFFBEB;
+  --danger: #DC2626;
+  --danger-light: #FEF2F2;
+  --light: #F8FAFC;
+  --border: #E5E7EB;
+  --border-dark: #D1D5DB;
+  --muted: #6B7280;
+  --subtle: #9CA3AF;
+  --white: #FFFFFF;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-display: 'Manrope', -apple-system, sans-serif;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-md: 0 10px 30px rgba(0,0,0,0.1), 0 4px 8px rgba(0,0,0,0.05);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.12), 0 8px 16px rgba(0,0,0,0.06);
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  color: var(--primary);
+  background: var(--bg);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ====================================================
+   UTILITIES
+==================================================== */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+.container-sm { max-width: 900px; margin: 0 auto; padding: 0 32px; }
+.section { padding: 96px 0; }
+.section-sm { padding: 64px 0; }
+.text-center { text-align: center; }
+.text-muted { color: var(--muted); }
+.text-accent { color: var(--accent); }
+.text-success { color: var(--success); }
+.font-mono { font-family: 'Courier New', monospace; }
+
+.label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 12px;
+}
+.label::before { content: ''; display: block; width: 20px; height: 2px; background: var(--accent); }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800; color: var(--primary);
+  line-height: 1.15; margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 1.05rem; color: var(--muted);
+  max-width: 600px; line-height: 1.7;
+}
+.divider-rule { width: 48px; height: 3px; background: var(--accent); margin: 20px 0 40px; border-radius: 2px; }
+
+.badge {
+  display: inline-block; font-size: 11px; font-weight: 600;
+  padding: 3px 10px; border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+.badge-blue { background: var(--accent-light); color: var(--accent); }
+.badge-green { background: var(--success-light); color: var(--success); }
+.badge-amber { background: var(--warning-light); color: var(--warning); }
+.badge-gray { background: var(--light); color: var(--secondary); }
+
+/* ====================================================
+   BUTTONS
+==================================================== */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  padding: 11px 24px; border-radius: var(--radius);
+  cursor: pointer; transition: all 0.2s ease;
+  border: 1.5px solid transparent; white-space: nowrap;
+}
+.btn-primary {
+  background: var(--accent); color: var(--white);
+  border-color: var(--accent);
+}
+.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,99,235,0.35); }
+.btn-outline {
+  background: transparent; color: var(--primary);
+  border-color: var(--border-dark);
+}
+.btn-outline:hover { border-color: var(--primary); background: var(--light); transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--muted); padding: 11px 20px; }
+.btn-ghost:hover { color: var(--accent); }
+.btn-sm { padding: 7px 16px; font-size: 13px; }
+
+/* ====================================================
+   NAV
+==================================================== */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s;
+}
+#navbar.scrolled { box-shadow: var(--shadow); }
+.nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 32px;
+  height: 64px; display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: var(--font-display); font-size: 18px;
+  font-weight: 800; color: var(--primary); letter-spacing: -0.02em;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-link {
+  font-size: 13.5px; font-weight: 500; color: var(--secondary);
+  padding: 6px 14px; border-radius: 6px; transition: all 0.15s;
+}
+.nav-link:hover, .nav-link.active { color: var(--accent); background: var(--accent-light); }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+
+/* ====================================================
+   HERO
+==================================================== */
+#hero {
+  min-height: 100vh; padding-top: 64px;
+  background: linear-gradient(160deg, #F8FAFC 0%, #EFF6FF 40%, #F0FDF4 100%);
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+}
+.hero-bg-shapes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero-shape {
+  position: absolute; border-radius: 50%;
+  background: linear-gradient(135deg, rgba(37,99,235,0.06), rgba(5,150,105,0.04));
+}
+.hero-shape-1 { width: 600px; height: 600px; top: -100px; right: -100px; }
+.hero-shape-2 { width: 400px; height: 400px; bottom: -80px; left: -60px; background: linear-gradient(135deg, rgba(5,150,105,0.05), rgba(37,99,235,0.03)); }
+.hero-grid {
+  display: grid; grid-template-columns: 1fr 420px;
+  gap: 64px; align-items: center;
+  padding: 80px 0;
+}
+.hero-availability {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--success-light); color: var(--success);
+  padding: 6px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 600; margin-bottom: 28px;
+  border: 1px solid rgba(5,150,105,0.2);
+}
+.hero-availability::before {
+  content: ''; width: 7px; height: 7px; background: var(--success);
+  border-radius: 50%; animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.85); }
+}
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 800; color: var(--primary);
+  line-height: 1.1; letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+.hero-headline em { font-style: normal; color: var(--accent); }
+.hero-sub {
+  font-size: 1.1rem; color: var(--secondary);
+  line-height: 1.75; margin-bottom: 36px; max-width: 520px;
+}
+.hero-sub strong { color: var(--primary); font-weight: 600; }
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+.hero-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.hero-tag {
+  font-size: 12px; font-weight: 500; color: var(--secondary);
+  padding: 5px 12px; background: white; border: 1px solid var(--border);
+  border-radius: 20px; box-shadow: var(--shadow-sm);
+}
+
+/* KPI CARDS */
+.kpi-stack { display: flex; flex-direction: column; gap: 16px; }
+.kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.kpi-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 24px 20px;
+  box-shadow: var(--shadow); position: relative; overflow: hidden;
+  transition: all 0.3s ease;
+}
+.kpi-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.kpi-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.kpi-card.blue::before { background: var(--accent); }
+.kpi-card.green::before { background: var(--success); }
+.kpi-card.amber::before { background: var(--warning); }
+.kpi-card.purple::before { background: #7C3AED; }
+.kpi-card.wide { grid-column: span 2; display: flex; align-items: center; gap: 20px; padding: 20px 24px; }
+.kpi-icon { font-size: 24px; margin-bottom: 10px; }
+.kpi-val {
+  font-family: var(--font-display); font-size: 2rem;
+  font-weight: 800; color: var(--primary);
+  line-height: 1; display: block;
+}
+.kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 5px; letter-spacing: 0.02em; }
+.kpi-trend { font-size: 11px; color: var(--success); margin-top: 4px; }
+.kpi-wide-text .kpi-val { font-size: 1.5rem; }
+.kpi-wide-icon { font-size: 32px; flex-shrink: 0; }
+
+/* PHOTO AREA */
+.photo-well {
+  width: 280px; height: 320px;
+  background: linear-gradient(145deg, #EFF6FF, #F0FDF4);
+  border: 2px dashed var(--border-dark);
+  border-radius: var(--radius-xl);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px;
+  margin: 0 auto 20px; position: relative; overflow: hidden;
+}
+.photo-well-avatar {
+  width: 100px; height: 100px; background: var(--accent-light);
+  border-radius: 50%; border: 3px solid var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px;
+}
+.photo-well-name { font-size: 15px; font-weight: 700; color: var(--primary); }
+.photo-well-sub { font-size: 12px; color: var(--muted); }
+.photo-well-badge {
+  position: absolute; top: 16px; right: 16px;
+  background: var(--success); color: white;
+  font-size: 11px; font-weight: 700; padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* ====================================================
+   EXECUTIVE SUMMARY
+==================================================== */
+#summary { background: var(--primary); padding: 80px 0; }
+.summary-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; align-items: start;
+}
+.summary-left .section-title { color: white; }
+.summary-left .section-sub { color: rgba(255,255,255,0.65); }
+.summary-left .divider-rule { background: var(--accent); }
+.summary-left .label { color: rgba(255,255,255,0.5); }
+.summary-left .label::before { background: rgba(255,255,255,0.3); }
+.exec-bio { font-size: 1rem; color: rgba(255,255,255,0.75); line-height: 1.8; margin-bottom: 24px; }
+.exec-bio strong { color: white; font-weight: 600; }
+.value-props { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+.value-prop {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius); padding: 16px;
+}
+.value-prop-icon { font-size: 20px; margin-bottom: 8px; }
+.value-prop-title { font-size: 13px; font-weight: 700; color: white; margin-bottom: 4px; }
+.value-prop-text { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+.summary-right { display: flex; flex-direction: column; gap: 16px; }
+.highlight-card {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg); padding: 20px 24px;
+  border-left: 3px solid var(--accent);
+}
+.highlight-card h4 { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+.highlight-list li { font-size: 13.5px; color: rgba(255,255,255,0.75); padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+.highlight-list li::before { content: '→'; color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+.highlight-list li:last-child { border-bottom: none; }
+
+/* ====================================================
+   CAREER TIMELINE
+==================================================== */
+#timeline { background: var(--light); }
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before { content: ''; position: absolute; left: 11px; top: 4px; bottom: 4px; width: 2px; background: var(--border); }
+.timeline-item { position: relative; padding-bottom: 44px; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot {
+  position: absolute; left: -32px; top: 3px;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: white; border: 2.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; transition: all 0.3s; z-index: 1;
+}
+.timeline-dot.active { border-color: var(--accent); background: var(--accent-light); }
+.timeline-dot.future { border-color: var(--border); background: var(--light); opacity: 0.6; }
+.timeline-date { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.timeline-content { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px 24px; box-shadow: var(--shadow-sm); max-width: 640px; }
+.timeline-title { font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+.timeline-org { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+.timeline-desc { font-size: 13.5px; color: var(--secondary); line-height: 1.65; }
+.timeline-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+
+/* ====================================================
+   ICAB JOURNEY
+==================================================== */
+#icab { background: white; }
+.icab-roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+.icab-level {
+  border-radius: var(--radius-lg); padding: 28px 24px;
+  position: relative; overflow: hidden; border: 1px solid var(--border);
+  transition: all 0.3s;
+}
+.icab-level:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.icab-level.done { background: var(--primary); border-color: var(--primary); }
+.icab-level.active { background: var(--accent-light); border-color: var(--accent); }
+.icab-level.future { background: var(--light); }
+.icab-level-badge {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 16px;
+}
+.done .icab-level-badge { background: rgba(5,150,105,0.2); color: #34D399; }
+.active .icab-level-badge { background: rgba(37,99,235,0.15); color: var(--accent); }
+.future .icab-level-badge { background: var(--border); color: var(--muted); }
+.icab-level-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
+.done .icab-level-title { color: white; }
+.active .icab-level-title { color: var(--primary); }
+.future .icab-level-title { color: var(--secondary); }
+.icab-level-sub { font-size: 12.5px; margin-bottom: 20px; }
+.done .icab-level-sub { color: rgba(255,255,255,0.55); }
+.active .icab-level-sub, .future .icab-level-sub { color: var(--muted); }
+.icab-papers li { font-size: 13px; padding: 7px 0; display: flex; align-items: center; gap: 10px; }
+.done .icab-papers li { color: rgba(255,255,255,0.8); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.active .icab-papers li, .future .icab-papers li { color: var(--secondary); border-bottom: 1px solid var(--border); }
+.icab-papers li:last-child { border-bottom: none; }
+.paper-check { font-size: 14px; flex-shrink: 0; }
+.icab-progress { margin-top: 20px; }
+.icab-progress-label { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; margin-bottom: 6px; }
+.done .icab-progress-label { color: rgba(255,255,255,0.6); }
+.active .icab-progress-label { color: var(--secondary); }
+.future .icab-progress-label { color: var(--muted); }
+.icab-progress-track { height: 5px; border-radius: 3px; }
+.done .icab-progress-track { background: rgba(255,255,255,0.15); }
+.active .icab-progress-track { background: rgba(37,99,235,0.2); }
+.future .icab-progress-track { background: var(--border); }
+.icab-progress-fill { height: 100%; border-radius: 3px; transition: width 1.5s ease; }
+.done .icab-progress-fill { background: #34D399; }
+.active .icab-progress-fill { background: var(--accent); }
+.future .icab-progress-fill { background: var(--border-dark); }
+
+/* ====================================================
+   PROJECTS
+==================================================== */
+#projects { background: var(--light); }
+.projects-intro { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; flex-wrap: gap; gap: 24px; }
+.project-tabs { display: flex; gap: 4px; background: white; padding: 4px; border-radius: var(--radius); border: 1px solid var(--border); flex-wrap: wrap; margin-bottom: 32px; }
+.project-tab {
+  font-size: 13px; font-weight: 500; color: var(--muted);
+  padding: 7px 16px; border-radius: 6px; cursor: pointer;
+  transition: all 0.2s; white-space: nowrap;
+}
+.project-tab.active { background: var(--accent); color: white; font-weight: 600; }
+.project-tab:hover:not(.active) { background: var(--light); color: var(--primary); }
+.project-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: var(--radius-xl); overflow: hidden;
+  box-shadow: var(--shadow-sm); transition: all 0.3s;
+  margin-bottom: 20px; cursor: pointer;
+}
+.project-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.project-card-header {
+  padding: 28px 32px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; gap: 20px;
+}
+.project-num {
+  width: 44px; height: 44px; background: var(--accent-light);
+  color: var(--accent); border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 16px; font-weight: 800;
+  flex-shrink: 0;
+}
+.project-num.green { background: var(--success-light); color: var(--success); }
+.project-num.amber { background: var(--warning-light); color: var(--warning); }
+.project-num.purple { background: #F5F3FF; color: #7C3AED; }
+.project-header-text { flex: 1; }
+.project-category { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+.project-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; color: var(--primary); line-height: 1.3; margin-bottom: 8px; }
+.project-subtitle { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+.project-header-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+.project-expand-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--light); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; transition: all 0.3s; cursor: pointer;
+}
+.project-card.expanded .project-expand-btn { transform: rotate(180deg); background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+.project-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+.project-body { padding: 0 32px; max-height: 0; overflow: hidden; transition: max-height 0.5s ease, padding 0.3s; }
+.project-card.expanded .project-body { max-height: 2000px; padding: 28px 32px; }
+.proj-section-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+.proj-section { }
+.proj-section h4 { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+.proj-section p { font-size: 13.5px; color: var(--secondary); line-height: 1.65; }
+.proj-section ul li { font-size: 13.5px; color: var(--secondary); padding: 5px 0; display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+.proj-section ul li::before { content: '·'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+.proj-section-full { grid-column: span 2; }
+.proj-findings {
+  background: linear-gradient(135deg, #EFF6FF, #F0FDF4);
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 20px 24px; margin-top: 12px;
+}
+.proj-findings h4 { font-size: 11px; font-weight: 700; color: var(--success); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+.proj-findings p { font-size: 13.5px; color: var(--secondary); line-height: 1.65; }
+.proj-impact-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.proj-impact-tag { font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+.proj-impact-tag.audit { background: var(--accent-light); color: var(--accent); }
+.proj-impact-tag.data { background: #F5F3FF; color: #7C3AED; }
+.proj-impact-tag.risk { background: var(--warning-light); color: var(--warning); }
+.proj-impact-tag.finance { background: var(--success-light); color: var(--success); }
+
+/* ====================================================
+   VISUAL ANALYTICS
+==================================================== */
+#analytics { background: white; }
+.analytics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px; }
+.analytics-card {
+  background: var(--light); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); padding: 28px; overflow: hidden;
+}
+.analytics-card-title { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+.analytics-card-sub { font-size: 12px; color: var(--muted); margin-bottom: 24px; }
+
+/* FRAUD HEATMAP */
+.heatmap-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; }
+.heatmap-cell {
+  height: 28px; border-radius: 3px; display: flex; align-items: center;
+  justify-content: center; font-size: 9px; font-weight: 700; color: white;
+  transition: opacity 0.2s; cursor: default;
+}
+.heatmap-cell:hover { opacity: 0.8; transform: scale(1.1); }
+.heat-0 { background: #DBEAFE; color: var(--accent); }
+.heat-1 { background: #93C5FD; }
+.heat-2 { background: #60A5FA; }
+.heat-3 { background: #3B82F6; }
+.heat-4 { background: #2563EB; }
+.heat-5 { background: #1D4ED8; }
+.heat-6 { background: #D97706; }
+.heat-7 { background: #DC2626; }
+.heat-8 { background: #991B1B; }
+.heatmap-legend { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 11px; color: var(--muted); }
+.heatmap-gradient { height: 8px; flex: 1; border-radius: 4px; background: linear-gradient(90deg, #DBEAFE, #3B82F6, #D97706, #991B1B); }
+
+/* RISK MATRIX */
+.risk-matrix-wrap { position: relative; }
+.risk-matrix-grid { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); gap: 3px; height: 200px; }
+.rm-cell { border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.8); position: relative; }
+.rm-low { background: rgba(5,150,105,0.25); }
+.rm-med { background: rgba(217,119,6,0.3); }
+.rm-high { background: rgba(220,38,38,0.35); }
+.rm-critical { background: rgba(153,27,27,0.5); }
+.rm-dot {
+  position: absolute; width: 10px; height: 10px;
+  background: var(--primary); border-radius: 50%;
+  border: 2px solid white; box-shadow: 0 0 0 2px var(--primary);
+  cursor: pointer;
+}
+.rm-dot:hover { transform: scale(1.4); }
+.rm-axes { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 6px; }
+
+/* ROC CURVE */
+.roc-svg { width: 100%; height: 180px; }
+
+/* CONFUSION MATRIX */
+.cm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; width: 200px; }
+.cm-cell { padding: 16px; border-radius: 6px; text-align: center; }
+.cm-tp { background: rgba(5,150,105,0.15); }
+.cm-tn { background: rgba(5,150,105,0.1); }
+.cm-fp { background: rgba(220,38,38,0.1); }
+.cm-fn { background: rgba(220,38,38,0.15); }
+.cm-val { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; }
+.cm-tp .cm-val, .cm-tn .cm-val { color: var(--success); }
+.cm-fp .cm-val, .cm-fn .cm-val { color: var(--danger); }
+.cm-lbl { font-size: 10px; font-weight: 600; color: var(--muted); margin-top: 3px; }
+.cm-wrap { display: flex; align-items: center; gap: 24px; }
+.cm-stats { flex: 1; }
+.cm-stat { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.cm-stat:last-child { border-bottom: none; }
+.cm-stat-label { color: var(--secondary); }
+.cm-stat-val { font-weight: 700; color: var(--primary); }
+
+/* NPL CHART */
+.npl-chart { }
+.npl-bars { display: flex; gap: 8px; align-items: flex-end; height: 140px; }
+.npl-bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+.npl-bar { width: 100%; border-radius: 4px 4px 0 0; transition: all 0.8s ease; min-height: 4px; }
+.npl-bar-lbl { font-size: 9px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.npl-bar-val { font-size: 10px; font-weight: 700; color: var(--primary); }
+.npl-legend { display: flex; gap: 16px; margin-top: 12px; font-size: 11px; color: var(--muted); }
+.legend-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 5px; }
+
+/* REVENUE FORECAST */
+.forecast-chart { position: relative; height: 160px; }
+.forecast-svg { width: 100%; height: 100%; }
+
+/* WATERFALL */
+.waterfall-chart { display: flex; gap: 6px; align-items: flex-end; height: 150px; }
+.wf-col { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
+.wf-bar { width: 100%; border-radius: 3px 3px 0 0; }
+.wf-label { font-size: 9px; color: var(--muted); font-weight: 600; text-align: center; white-space: nowrap; }
+.wf-val { font-size: 10px; font-weight: 700; }
+
+/* EXEC KPI BOARD */
+.exec-kpi-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.ekpi { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.ekpi-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+.ekpi-val { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+.ekpi-trend { font-size: 11px; margin-top: 3px; }
+.trend-up { color: var(--success); }
+.trend-down { color: var(--danger); }
+.ekpi-spark { height: 32px; margin-top: 8px; }
+
+/* ====================================================
+   BI LAB
+==================================================== */
+#bilab { background: var(--primary); padding: 96px 0; }
+#bilab .label { color: rgba(255,255,255,0.4); }
+#bilab .label::before { background: rgba(255,255,255,0.2); }
+#bilab .section-title { color: white; }
+#bilab .divider-rule { background: var(--accent); }
+.bilab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-top: 40px; }
+.bilab-desc { font-size: 1rem; color: rgba(255,255,255,0.65); line-height: 1.75; margin-bottom: 28px; }
+.bilab-desc strong { color: white; }
+.skill-bars { display: flex; flex-direction: column; gap: 18px; }
+.skill-bar-item { }
+.skill-bar-header { display: flex; justify-content: space-between; margin-bottom: 7px; }
+.skill-bar-name { font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,0.9); }
+.skill-bar-pct { font-size: 12px; font-weight: 700; color: var(--accent); font-family: 'Courier New', monospace; }
+.skill-bar-track { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+.skill-bar-fill { height: 100%; border-radius: 3px; transition: width 1.5s ease; }
+.skill-bar-fill.accent { background: linear-gradient(90deg, var(--accent), #60A5FA); }
+.skill-bar-fill.green { background: linear-gradient(90deg, var(--success), #34D399); }
+.skill-bar-fill.purple { background: linear-gradient(90deg, #7C3AED, #A78BFA); }
+.skill-bar-fill.amber { background: linear-gradient(90deg, var(--warning), #FCD34D); }
+.bilab-right { display: flex; flex-direction: column; gap: 16px; }
+.tool-card {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg); padding: 20px 24px;
+  display: flex; align-items: center; gap: 16px; transition: all 0.3s;
+}
+.tool-card:hover { background: rgba(255,255,255,0.08); transform: translateX(4px); }
+.tool-icon { font-size: 28px; flex-shrink: 0; }
+.tool-info { flex: 1; }
+.tool-name { font-size: 14px; font-weight: 700; color: white; margin-bottom: 3px; }
+.tool-use { font-size: 12.5px; color: rgba(255,255,255,0.5); }
+.tool-proficiency { text-align: right; }
+.tool-level { font-size: 12px; font-weight: 700; }
+.tool-dots { display: flex; gap: 3px; margin-top: 4px; }
+.tool-dot { width: 8px; height: 8px; border-radius: 2px; }
+.dot-filled { background: var(--accent); }
+.dot-empty { background: rgba(255,255,255,0.1); }
+
+/* ====================================================
+   SKILLS MATRIX
+==================================================== */
+#skills { background: var(--light); }
+.skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.skill-category { background: white; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 28px; }
+.skill-cat-title { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.skill-cat-icon { width: 32px; height: 32px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.skill-cat-icon.blue { background: var(--accent-light); }
+.skill-cat-icon.green { background: var(--success-light); }
+.skill-cat-icon.amber { background: var(--warning-light); }
+.skill-cat-icon.purple { background: #F5F3FF; }
+.skill-pill-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-pill {
+  font-size: 12.5px; font-weight: 500; color: var(--secondary);
+  padding: 6px 14px; background: var(--light); border: 1px solid var(--border);
+  border-radius: 20px; transition: all 0.2s;
+}
+.skill-pill:hover { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+.skill-pill.expert { background: var(--accent-light); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.radar-wrap { display: flex; justify-content: center; margin: 32px 0; }
+
+/* RADAR CHART SVG */
+.radar-container { position: relative; width: 280px; height: 280px; }
+.radar-svg { width: 100%; height: 100%; }
+
+/* ====================================================
+   CERTIFICATIONS
+==================================================== */
+#certs { background: white; }
+.cert-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 40px; }
+.cert-card {
+  border: 1px solid var(--border); border-radius: var(--radius-xl);
+  padding: 28px 20px; text-align: center;
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.cert-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.cert-card.earned { border-color: var(--border); }
+.cert-card.planned { opacity: 0.6; }
+.cert-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+}
+.cert-card.blue::after { background: var(--accent); }
+.cert-card.ey-color::after { background: #FFE600; }
+.cert-card.kpmg-color::after { background: #00338D; }
+.cert-card.deloitte-color::after { background: #86BC25; }
+.cert-card.planned-color::after { background: var(--border); }
+.cert-logo-wrap { margin-bottom: 16px; height: 48px; display: flex; align-items: center; justify-content: center; }
+.cert-firm { font-family: var(--font-display); font-size: 22px; font-weight: 900; letter-spacing: -0.03em; }
+.cert-firm.ey { color: #111827; }
+.cert-firm.kpmg { color: #00338D; }
+.cert-firm.deloitte { color: #86BC25; }
+.cert-firm.icab { color: var(--accent); }
+.cert-name { font-size: 13.5px; font-weight: 700; color: var(--primary); margin-bottom: 6px; line-height: 1.35; }
+.cert-type { font-size: 11.5px; color: var(--muted); line-height: 1.4; margin-bottom: 14px; }
+.cert-status {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px;
+}
+.status-completed { background: var(--success-light); color: var(--success); }
+.status-planned { background: var(--light); color: var(--muted); }
+
+/* ====================================================
+   THOUGHT LEADERSHIP
+==================================================== */
+#thought { background: var(--light); }
+.article-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+.article-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: var(--radius-xl); overflow: hidden;
+  transition: all 0.3s; cursor: pointer;
+}
+.article-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.article-thumb {
+  height: 160px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px; position: relative; overflow: hidden;
+}
+.article-thumb-1 { background: linear-gradient(135deg, #EFF6FF, #DBEAFE); }
+.article-thumb-2 { background: linear-gradient(135deg, #F0FDF4, #DCFCE7); }
+.article-thumb-3 { background: linear-gradient(135deg, #FFF7ED, #FEF3C7); }
+.article-thumb-4 { background: linear-gradient(135deg, #F5F3FF, #EDE9FE); }
+.article-body { padding: 20px 22px; }
+.article-category { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+.article-title { font-family: var(--font-display); font-size: 15px; font-weight: 800; color: var(--primary); line-height: 1.35; margin-bottom: 10px; }
+.article-preview { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+.article-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--subtle); }
+.article-read { color: var(--accent); font-weight: 600; font-size: 12px; }
+
+/* ====================================================
+   CONTACT
+==================================================== */
+#contact { background: var(--primary); padding: 96px 0; }
+.contact-inner { text-align: center; }
+.contact-inner .section-title { color: white; }
+.contact-inner .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto 48px; }
+.contact-inner .label { color: rgba(255,255,255,0.4); justify-content: center; }
+.contact-inner .label::before { background: rgba(255,255,255,0.2); }
+.contact-inner .divider-rule { background: var(--accent); margin: 20px auto 40px; }
+.contact-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 800px; margin: 0 auto 48px; }
+.contact-card {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-xl); padding: 24px 20px; text-align: center;
+  transition: all 0.3s; cursor: pointer;
+}
+.contact-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+.contact-card-icon { font-size: 24px; margin-bottom: 12px; }
+.contact-card-label { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.5); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.contact-card-val { font-size: 13.5px; font-weight: 600; color: white; }
+.seeking-banner {
+  background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.3);
+  border-radius: var(--radius-xl); padding: 28px 40px;
+  max-width: 600px; margin: 0 auto;
+}
+.seeking-title { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+.seeking-text { font-size: 1rem; color: rgba(255,255,255,0.8); line-height: 1.6; }
+
+/* ====================================================
+   FOOTER
+==================================================== */
+footer {
+  background: #0A0F1E; padding: 32px 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+}
+.footer-logo { font-family: var(--font-display); font-size: 16px; font-weight: 800; color: rgba(255,255,255,0.7); }
+.footer-logo span { color: var(--accent); }
+.footer-note { font-size: 12.5px; color: rgba(255,255,255,0.3); }
+
+/* ====================================================
+   REVEAL ANIMATIONS
+==================================================== */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ====================================================
+   RESPONSIVE
+==================================================== */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .summary-inner { grid-template-columns: 1fr; }
+  .bilab-grid { grid-template-columns: 1fr; }
+  .skills-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  .section { padding: 64px 0; }
+  .icab-roadmap { grid-template-columns: 1fr; }
+  .cert-grid { grid-template-columns: repeat(2, 1fr); }
+  .article-grid { grid-template-columns: 1fr; }
+  .analytics-grid { grid-template-columns: 1fr; }
+  .kpi-row { grid-template-columns: 1fr; }
+  .kpi-card.wide { grid-column: span 1; }
+  .proj-section-grid { grid-template-columns: 1fr; }
+  .proj-section-full { grid-column: span 1; }
+  .contact-cards { grid-template-columns: repeat(2, 1fr); }
+  .value-props { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .hero-grid { gap: 40px; }
+}
+@media (max-width: 480px) {
+  .cert-grid { grid-template-columns: 1fr; }
+  .exec-kpi-board { grid-template-columns: 1fr; }
+}
+
+/* MOBILE NAV TOGGLE */
+.nav-hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 8px;
+}
+.nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--primary); border-radius: 2px; transition: all 0.3s; }
+@media (max-width: 768px) { .nav-hamburger { display: flex; } }
+</style>
+</head>
+<body>
+
+<!-- ====================================================
+     NAVBAR
+==================================================== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">Tanzila<span>.</span></div>
+    <div class="nav-links">
+      <a href="#summary" class="nav-link">About</a>
+      <a href="#timeline" class="nav-link">Journey</a>
+      <a href="#icab" class="nav-link">ICAB</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#analytics" class="nav-link">Analytics</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#thought" class="nav-link">Insights</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#contact" class="btn btn-primary btn-sm">Contact</a>
+      <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ====================================================
+     HERO
+==================================================== -->
+<section id="hero">
+  <div class="hero-bg-shapes">
+    <div class="hero-shape hero-shape-1"></div>
+    <div class="hero-shape hero-shape-2"></div>
+  </div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-availability">Open to Articleship &amp; Audit Analytics Roles</div>
+        <h1 class="hero-headline">
+          Transforming Audit<br>Through <em>Analytics</em>
+        </h1>
+        <p class="hero-sub">
+          <strong>Statistics Graduate</strong> &amp; <strong>ICAB CA Candidate</strong> with expertise spanning audit analytics, financial risk modelling, and business intelligence. Combining rigorous quantitative training with Big 4 simulation experience to redefine what modern assurance looks like.
+        </p>
+        <div class="hero-ctas">
+          <a href="#projects" class="btn btn-primary">View Projects →</a>
+          <a href="#contact" class="btn btn-outline">Download Resume</a>
+          <a href="#contact" class="btn btn-ghost">Contact ↗</a>
+        </div>
+        <div class="hero-tags">
+          <span class="hero-tag">🔍 Audit Analytics</span>
+          <span class="hero-tag">📊 Risk Assessment</span>
+          <span class="hero-tag">📈 Business Intelligence</span>
+          <span class="hero-tag">🤖 Machine Learning</span>
+          <span class="hero-tag">⚖️ ICAB CA Candidate</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="photo-well">
+          <div class="photo-well-avatar">👩‍💼</div>
+          <div class="photo-well-name">Tanzila Tanjim</div>
+          <div class="photo-well-sub">Add Professional Photo</div>
+          <div class="photo-well-badge">Available</div>
+        </div>
+        <div class="kpi-stack">
+          <div class="kpi-row">
+            <div class="kpi-card blue reveal">
+              <div class="kpi-icon">📋</div>
+              <span class="kpi-val" data-count="5">0</span>
+              <div class="kpi-label">ICAB Papers Completed</div>
+              <div class="kpi-trend">✓ Certificate Level Done</div>
+            </div>
+            <div class="kpi-card green reveal reveal-delay-1">
+              <div class="kpi-icon">🏢</div>
+              <span class="kpi-val" data-count="4">0</span>
+              <div class="kpi-label">Big 4 Simulations</div>
+              <div class="kpi-trend">EY · KPMG · Deloitte</div>
+            </div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-card amber reveal reveal-delay-2">
+              <div class="kpi-icon">🔬</div>
+              <span class="kpi-val">3<span style="font-size:1rem">yr</span></span>
+              <div class="kpi-label">Research Experience</div>
+              <div class="kpi-trend">Dataset validation &amp; modelling</div>
+            </div>
+            <div class="kpi-card purple reveal reveal-delay-3">
+              <div class="kpi-icon">📁</div>
+              <span class="kpi-val" data-count="10">0</span><span style="font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--primary);line-height:1">+</span>
+              <div class="kpi-label">Analytics Projects</div>
+              <div class="kpi-trend">Audit · Finance · Risk</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     EXECUTIVE SUMMARY
+==================================================== -->
+<section id="summary">
+  <div class="container">
+    <div class="summary-inner">
+      <div class="summary-left reveal">
+        <div class="label">Executive Summary</div>
+        <h2 class="section-title">Audit Analytics<br>Professional Profile</h2>
+        <div class="divider-rule"></div>
+        <p class="exec-bio">
+          I am <strong>Tanzila Tanjim</strong>, a <strong>Statistics graduate from Mawlana Bhashani Science and Technology University</strong> (CGPA 3.32/4.00) and an active <strong>ICAB Chartered Accountancy candidate</strong>, having successfully completed all five Certificate Level papers as of May 2026.
+        </p>
+        <p class="exec-bio">
+          My career objective is to join a <strong>Big 4 audit and advisory practice</strong> as an Audit Analytics or Risk Advisory professional — bridging the gap between traditional financial assurance and modern, data-driven audit methodologies.
+        </p>
+        <p class="exec-bio">
+          Through three years of academic <strong>Research Assistantship</strong> and professional simulations with <strong>EY, KPMG, and Deloitte</strong>, I have developed expertise across the full spectrum of audit analytics: from fraud detection and risk scoring to revenue forecasting and internal control evaluation.
+        </p>
+        <div class="value-props">
+          <div class="value-prop">
+            <div class="value-prop-icon">🎯</div>
+            <div class="value-prop-title">Audit-First Mindset</div>
+            <div class="value-prop-text">ISA standards knowledge combined with data analytics capability — a rare combination in early-career candidates.</div>
+          </div>
+          <div class="value-prop">
+            <div class="value-prop-icon">📊</div>
+            <div class="value-prop-title">Quantitative Rigour</div>
+            <div class="value-prop-text">Statistics degree provides statistical foundations that elevate audit analytics beyond standard spreadsheet work.</div>
+          </div>
+          <div class="value-prop">
+            <div class="value-prop-icon">🤖</div>
+            <div class="value-prop-title">ML for Assurance</div>
+            <div class="value-prop-text">Applied machine learning to fraud detection and risk scoring — directly aligned with next-generation audit technology.</div>
+          </div>
+          <div class="value-prop">
+            <div class="value-prop-icon">🌐</div>
+            <div class="value-prop-title">Local Market Insight</div>
+            <div class="value-prop-text">Deep understanding of Bangladesh banking, BRPD regulations, and financial reporting landscape.</div>
+          </div>
+        </div>
+      </div>
+      <div class="summary-right reveal reveal-delay-2">
+        <div class="highlight-card">
+          <h4>Professional Highlights</h4>
+          <ul class="highlight-list">
+            <li>Completed EY Audit, KPMG Audit, Deloitte Data Analytics &amp; EY Tech Risk simulations — four Big 4 programme exposures</li>
+            <li>ICAB Certificate Level: 5 papers completed (Financial Accounting, Business Mathematics &amp; Statistics, Economics &amp; Management, Commercial Law, IT in Accounting)</li>
+            <li>3-year Research Assistantship involving large dataset validation, statistical modelling, and structured academic reporting</li>
+            <li>Built 6 consulting-grade portfolio projects spanning fraud detection, risk scoring, revenue forecasting, and banking analytics</li>
+            <li>Proficient in Python, R, SQL, Power BI, Tableau, Excel, and SPSS — full analytics toolchain for modern audit</li>
+          </ul>
+        </div>
+        <div class="highlight-card">
+          <h4>Career Objective</h4>
+          <ul class="highlight-list">
+            <li>Secure Big 4 CA Articleship with a focus on Audit Analytics or Risk Advisory service lines</li>
+            <li>Develop Advanced Level ICAB papers during articleship, targeting ACA designation within 3 years</li>
+            <li>Build expertise in data-driven audit methodologies, including continuous auditing and AI-assisted risk assessment</li>
+            <li>Long-term: Lead audit analytics or forensic data analytics engagements at a senior level</li>
+          </ul>
+        </div>
+        <div class="highlight-card">
+          <h4>Value Proposition</h4>
+          <ul class="highlight-list">
+            <li>Delivers the analytical depth of a data scientist with the professional judgement of a CA candidate</li>
+            <li>Uniquely positioned to accelerate Big 4 firms' transition from sample-based to full-population audit analytics</li>
+            <li>Bangladesh market expertise — particularly relevant for financial sector audit engagements</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     CAREER TIMELINE
+==================================================== -->
+<section id="timeline" class="section">
+  <div class="container">
+    <div class="label">Career Journey</div>
+    <h2 class="section-title">Professional Timeline</h2>
+    <div class="divider-rule"></div>
+    <p class="section-sub">From academic foundations in statistics to Big 4-ready audit analytics professional — a deliberate, structured path toward chartered accountancy and advisory excellence.</p>
+    <div style="margin-top:48px">
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot active">🎓</div>
+          <div>
+            <div class="timeline-date">2019 — 2023</div>
+            <div class="timeline-content">
+              <div class="timeline-title">B.Sc. in Statistics</div>
+              <div class="timeline-org">Mawlana Bhashani Science and Technology University</div>
+              <div class="timeline-desc">Graduated with CGPA 3.32/4.00, building deep foundations in statistical modelling, probability theory, regression analysis, time series forecasting, and research methodology. Developed proficiency in R, SPSS, and Python for applied statistical computing. Academic coursework included econometrics, multivariate analysis, and sampling theory — skills directly transferable to modern audit analytics.</div>
+              <div class="timeline-tags">
+                <span class="badge badge-blue">Statistics</span>
+                <span class="badge badge-gray">R · SPSS · Python</span>
+                <span class="badge badge-green">CGPA 3.32/4.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot active">🔬</div>
+          <div>
+            <div class="timeline-date">2022 — 2025</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Research Assistant</div>
+              <div class="timeline-org">Mawlana Bhashani Science and Technology University — Department of Statistics</div>
+              <div class="timeline-desc">Conducted large-scale dataset validation and cleaning for faculty research projects involving datasets of 50,000+ observations. Built statistical models using R and SPSS for regression, ANOVA, correlation, and time series analysis. Prepared structured research reports and data visualisations communicating complex findings to academic and non-specialist audiences. Coordinated project timelines, managed deliverable quality, and co-authored academic research contributing to published findings in applied statistics.</div>
+              <div class="timeline-tags">
+                <span class="badge badge-blue">Research Methodology</span>
+                <span class="badge badge-gray">Dataset Validation</span>
+                <span class="badge badge-green">Statistical Modelling</span>
+                <span class="badge badge-amber">3 Years</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot active">📋</div>
+          <div>
+            <div class="timeline-date">2024 — 2025</div>
+            <div class="timeline-content">
+              <div class="timeline-title">ICAB Certificate Level — 5 Papers Completed</div>
+              <div class="timeline-org">Institute of Chartered Accountants of Bangladesh</div>
+              <div class="timeline-desc">Successfully completed all five Certificate Level papers of the ICAB Chartered Accountancy programme: Financial Accounting, Business Mathematics &amp; Statistics, Fundamentals of Economics &amp; Management, Commercial Law, and IT in Accounting. Completion in May 2026 examination sitting marks a major milestone on the path to ACA designation.</div>
+              <div class="timeline-tags">
+                <span class="badge badge-blue">ICAB CA Programme</span>
+                <span class="badge badge-green">5 Papers ✓</span>
+                <span class="badge badge-gray">Certificate Level Complete</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot active">🏢</div>
+          <div>
+            <div class="timeline-date">2024 — 2025</div>
+            <div class="timeline-content">
+              <div class="timeline-title">Big 4 Professional Simulations — 4 Programmes</div>
+              <div class="timeline-org">EY · KPMG · Deloitte (via Forage)</div>
+              <div class="timeline-desc">Completed four structured professional development simulations with global Big 4 firms: EY Audit Job Simulation (risk assessment, audit planning, ISA 300 documentation), KPMG Audit Simulation (analytical review, materiality, substantive testing), Deloitte Data Analytics Simulation (Python/Excel business analysis, stakeholder dashboards), and EY Technology Risk Simulation (ITGCs, IT risk evaluation). Collectively representing 60+ hours of Big 4 workflow exposure.</div>
+              <div class="timeline-tags">
+                <span class="badge badge-blue">EY Audit</span>
+                <span class="badge badge-blue">KPMG Audit</span>
+                <span class="badge badge-green">Deloitte Data</span>
+                <span class="badge badge-amber">EY Tech Risk</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot future">⭐</div>
+          <div>
+            <div class="timeline-date">2026 — Target</div>
+            <div class="timeline-content" style="border-color: var(--accent); border-left-width: 2px;">
+              <div class="timeline-title">CA Articleship — Big 4 or Leading CA Firm</div>
+              <div class="timeline-org">Target: Deloitte · EY · KPMG · PwC · A. Qasem &amp; Co.</div>
+              <div class="timeline-desc">Seeking a structured 3-year articleship placing me within an Audit &amp; Assurance or Advisory service line, with specific focus on opportunities to contribute to Audit Analytics and Risk Advisory engagements. Targeting firms in Bangladesh with strong technology-enabled audit practices and commitment to developing next-generation chartered accountants.</div>
+              <div class="timeline-tags">
+                <span class="badge badge-blue">Audit &amp; Assurance</span>
+                <span class="badge badge-gray">Risk Advisory</span>
+                <span class="badge badge-amber">Actively Seeking</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot future">🚀</div>
+          <div>
+            <div class="timeline-date">2029+ — Future Vision</div>
+            <div class="timeline-content">
+              <div class="timeline-title">ACA Designation · Audit Analytics Leadership</div>
+              <div class="timeline-org">Future Target: Senior Audit Analytics or Risk Advisory Manager</div>
+              <div class="timeline-desc">Career vision: ACA designation, potential CISA or CPA certification, and progression into a leadership role at the intersection of audit, data science, and risk advisory. Aspiring to lead analytics-driven audit engagements that transform how organisations evidence financial integrity — positioning Bangladesh's professional audit landscape at the global frontier.</div>
+              <div class="timeline-tags">
+                <span class="badge badge-green">ACA Target</span>
+                <span class="badge badge-gray">CISA · CPA</span>
+                <span class="badge badge-blue">Audit Analytics Lead</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ====================================================
+     PROJECTS
+==================================================== -->
+<section id="projects" class="section">
+  <div class="container">
+    <div class="label">Portfolio — Consulting-Grade Projects</div>
+    <h2 class="section-title">Flagship Analytics Projects</h2>
+    <div class="divider-rule"></div>
+    <p class="section-sub">Six complete case-study projects designed to demonstrate Big 4-level analytical capability. Each integrates audit methodology, statistical rigour, financial analysis, and business intelligence — exactly what Audit Analytics and Risk Advisory roles demand.</p>
+
+    <div class="project-tabs" style="margin-top:36px">
+      <div class="project-tab active" onclick="filterProj('all', this)">All Projects</div>
+      <div class="project-tab" onclick="filterProj('audit', this)">Audit &amp; Assurance</div>
+      <div class="project-tab" onclick="filterProj('risk', this)">Risk Analytics</div>
+      <div class="project-tab" onclick="filterProj('forecast', this)">Forecasting</div>
+      <div class="project-tab" onclick="filterProj('banking', this)">Banking</div>
+    </div>
+
+    <!-- PROJECT 1 -->
+    <div class="project-card reveal" data-cat="audit risk" onclick="toggleProject(this)">
+      <div class="project-card-header">
+        <div class="project-num">01</div>
+        <div class="project-header-text">
+          <div class="project-category">Audit Analytics · Machine Learning · ISA 240</div>
+          <div class="project-title">Financial Statement Fraud Detection Using Machine Learning</div>
+          <div class="project-subtitle">Developed an ML-powered fraud risk scoring engine analysing financial ratios of 500+ simulated public companies. Applied Logistic Regression, Random Forest, and XGBoost models with SMOTE balancing, achieving 89% accuracy and AUC-ROC of 0.92. Mapped outputs to ISA 240 audit implications.</div>
+        </div>
+        <div class="project-header-meta">
+          <div class="project-expand-btn">↓</div>
+          <div class="project-tools">
+            <span class="badge badge-blue">Python</span>
+            <span class="badge badge-gray">XGBoost</span>
+            <span class="badge badge-green">Power BI</span>
+          </div>
+          <span class="badge badge-blue">ISA 240</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="proj-section-grid">
+          <div class="proj-section">
+            <h4>Business Context &amp; Problem</h4>
+            <p>Financial statement fraud costs organisations globally an estimated $4.7 trillion annually (ACFE). Traditional audit sampling — testing 5–10% of transactions — misses systematic manipulation embedded across entire populations. This project develops an automated ML screening tool that auditors can deploy at the planning stage to prioritise risk-based testing effort in line with ISA 240 (The Auditor's Responsibilities Relating to Fraud).</p>
+          </div>
+          <div class="proj-section">
+            <h4>Dataset &amp; Features</h4>
+            <ul>
+              <li>500 simulated company-year observations with fraud/non-fraud labels</li>
+              <li>22 financial ratio features derived from income statement, balance sheet, cash flow</li>
+              <li>Beneish M-Score variables: DSRI, GMI, AQI, SGI, DEPI, SGAI, LVGI, TATA</li>
+              <li>Additional ratios: Current Ratio, Quick Ratio, D/E, ROA, ROE, FCF margin</li>
+              <li>Class imbalance handled via SMOTE (synthetic minority oversampling)</li>
+            </ul>
+          </div>
+          <div class="proj-section">
+            <h4>Methodology &amp; Models</h4>
+            <ul>
+              <li>Exploratory Data Analysis: correlation matrix, outlier detection, distribution testing</li>
+              <li>Feature engineering: YoY ratio changes, industry-adjusted z-scores</li>
+              <li>Model 1 — Logistic Regression: baseline interpretable model, AUC 0.79</li>
+              <li>Model 2 — Random Forest: ensemble approach, AUC 0.88, strong feature importance</li>
+              <li>Model 3 — XGBoost: selected champion model, AUC 0.92, Accuracy 89%</li>
+              <li>5-fold cross-validation, hyperparameter tuning via GridSearchCV</li>
+              <li>SHAP values for model explainability (auditor communication)</li>
+            </ul>
+          </div>
+          <div class="proj-section">
+            <h4>Visualisations Produced</h4>
+            <ul>
+              <li>Fraud Risk Heatmap — risk score by company and financial dimension</li>
+              <li>ROC Curve — all three models overlaid for comparison</li>
+              <li>Confusion Matrix — TP/TN/FP/FN with audit cost analysis</li>
+              <li>SHAP Feature Importance — top predictors explained in plain language</li>
+              <li>Risk Score Distribution — histogram with ISA 240 threshold overlays</li>
+              <li>Power BI Fraud Risk Dashboard — executive planning tool</li>
+            </ul>
+          </div>
+          <div class="proj-section proj-section-full">
+            <div class="proj-findings">
+              <h4>Key Findings &amp; Audit Implications</h4>
+              <p>Revenue recognition anomalies (Days Sales Outstanding increasing >40% YoY while revenue grows >25%) emerged as the single strongest fraud predictor — aligning with KPMG and EY guidance on revenue manipulation red flags. The top-5 flagged companies showed clustered anomalies in DSRI, AQI, and TATA simultaneously — the classic Beneish M-Score fraud constellation. <strong>Audit recommendation:</strong> Companies with fraud risk score above 0.65 should be escalated to detailed revenue substantive testing including direct customer confirmations, cut-off testing, and journal entry analysis. Estimated audit effort re-allocation: 40% reduction in low-risk areas, 60% increase in high-risk areas.</p>
+            </div>
+            <div class="proj-impact-tags" style="margin-top:16px">
+              <span class="proj-impact-tag audit">ISA 240 Compliance</span>
+              <span class="proj-impact-tag data">Machine Learning</span>
+              <span class="proj-impact-tag risk">Fraud Risk Scoring</span>
+              <span class="proj-impact-tag finance">Financial Ratio Analysis</span>
+              <span class="proj-impact-tag audit">Audit Planning Efficiency</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project-card reveal" data-cat="audit risk" onclick="toggleProject(this)">
+      <div class="project-card-header">
+        <div class="project-num green">02</div>
+        <div class="project-header-text">
+          <div class="project-category">Audit Planning · Risk Assessment · ISA 315</div>
+          <div class="project-title">Audit Risk Scoring &amp; Client Portfolio Dashboard</div>
+          <div class="project-subtitle">Built an automated audit risk prioritisation system assessing 20 simulated client engagements across 12 inherent risk and 8 control risk dimensions, generating dynamic audit work programme recommendations and resource allocation guidance aligned to ISA 315.</div>
+        </div>
+        <div class="project-header-meta">
+          <div class="project-expand-btn">↓</div>
+          <div class="project-tools">
+            <span class="badge badge-blue">Power BI</span>
+            <span class="badge badge-gray">Python</span>
+            <span class="badge badge-green">Excel</span>
+          </div>
+          <span class="badge badge-green">ISA 315</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="proj-section-grid">
+          <div class="proj-section">
+            <h4>Business Problem</h4>
+            <p>Audit managers at Big 4 firms must allocate scarce engagement resources across diverse client portfolios with widely varying risk profiles. Manual risk judgement is inconsistent and poorly documented. This dashboard delivers objective, reproducible, multi-factor risk scores enabling defensible audit planning decisions and transparent working paper documentation under ISA 300/315.</p>
+          </div>
+          <div class="proj-section">
+            <h4>Risk Framework Architecture</h4>
+            <ul>
+              <li>12 Inherent Risk indicators: industry cyclicality, management integrity, complexity, related parties, revenue recognition risks, foreign currency, regulatory environment, going concern signals, etc.</li>
+              <li>8 Control Risk indicators: control environment maturity, IT general controls, segregation of duties, financial reporting controls, management oversight, internal audit quality</li>
+              <li>Composite risk score: IR×0.60 + CR×0.40 with override flags</li>
+              <li>Monte Carlo simulation provides risk confidence intervals</li>
+            </ul>
+          </div>
+          <div class="proj-section">
+            <h4>Dashboard Design</h4>
+            <ul>
+              <li>Page 1: Client Portfolio Risk Overview — ranked table with colour-coded risk bands</li>
+              <li>Page 2: Individual Client Drill-Through — 20 risk indicators with scoring rationale</li>
+              <li>Page 3: Audit Risk Matrix — 5×5 heatmap, inherent vs control risk axes</li>
+              <li>Page 4: Resource Allocation Model — budget hours by risk category</li>
+              <li>Page 5: Risk Trend Monitor — year-over-year risk score changes</li>
+            </ul>
+          </div>
+          <div class="proj-section">
+            <h4>Recruiter Impact</h4>
+            <ul>
+              <li>Demonstrates deep understanding of ISA 315 risk identification framework</li>
+              <li>Shows ability to translate audit concepts into scalable technology tools</li>
+              <li>Power BI + DAX proficiency demonstrated through dynamic filtering</li>
+              <li>Professional judgement operationalised in quantitative model</li>
+              <li>Working paper documentation quality embedded in dashboard output</li>
+            </ul>
+          </div>
+          <div class="proj-section proj-section-full">
+            <div class="proj-findings">
+              <h4>Key Output &amp; Management Recommendations</h4>
+              <p>Dashboard identified 3 of 20 clients as High Risk (risk score >0.72), warranting expanded audit procedures and senior partner involvement in planning. The model flagged one client's dramatic deterioration in IT general controls (from 0.68 to 0.31 year-over-year) as requiring urgent control environment reassessment — a finding that would likely have been missed in a standard planning meeting. Recommendation: Integrate this dashboard into standard audit planning workflow, updating quarterly to monitor in-year risk changes that may require mid-engagement scope adjustments.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="project-card reveal" data-cat="audit risk" onclick="toggleProject(this)">
+      <div class="project-card-header">
+        <div class="project-num amber">03</div>
+        <div class="project-header-text">
+          <div class="project-category">Receivables Audit · Credit Risk · IFRS 9 ECL</div>
+          <div class="project-title">Accounts Receivable Aging &amp; IFRS 9 ECL Analytics</div>
+          <div class="project-subtitle">Comprehensive AR audit analytics tool with customer-level aging schedules, Probability of Default scoring, Expected Credit Loss calculation under IFRS 9, and provision adequacy testing — supporting substantive audit procedures for trade receivables balances.</div>
+        </div>
+        <div class="project-header-meta">
+          <div class="project-expand-btn">↓</div>
+          <div class="project-tools">
+            <span class="badge badge-blue">SQL</span>
+            <span class="badge badge-gray">Excel</span>
+            <span class="badge badge-green">Power BI</span>
+          </div>
+          <span class="badge badge-amber">IFRS 9</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="proj-section-grid">
+          <div class="proj-section">
+            <h4>Business Problem</h4>
+            <p>Trade receivables typically represent the largest current asset on manufacturing and trading company balance sheets, with audit risk concentrated in adequacy of bad debt provisions under IFRS 9's forward-looking ECL model. Auditors must independently develop provision expectations and investigate significant differences — a task requiring sophisticated analytics beyond basic aging reports.</p>
+          </div>
+          <div class="proj-section">
+            <h4>Analytical Approach</h4>
+            <ul>
+              <li>Cohort-based aging schedule: 0–30, 31–60, 61–90, 91–180, 180+ days bands</li>
+              <li>Customer-level Probability of Default scoring (1–100 scale)</li>
+              <li>Pareto analysis: identify top 20% customers driving 80% of overdue balance</li>
+              <li>Vintage analysis: historical loss rates by cohort for IFRS 9 calibration</li>
+              <li>3-scenario ECL: Base, Optimistic, Pessimistic provision estimates</li>
+              <li>Sensitivity analysis: impact of 10%/20% provision rate changes</li>
+            </ul>
+          </div>
+          <div class="proj-section">
+            <h4>SQL Data Architecture</h4>
+            <ul>
+              <li>Customer master table linked to transaction history</li>
+              <li>Dynamic aging queries using invoice date vs reporting date</li>
+              <li>Historical payment performance scoring via window functions</li>
+              <li>Automated provision calculation stored procedure</li>
+              <li>Exception reporting: customers with deteriorating payment trends</li>
+            </ul>
+          </div>
+          <div class="proj-section">
+            <h4>Audit Testing Integration</h4>
+            <ul>
+              <li>Generates confirmation request population ranked by risk score</li>
+              <li>Identifies subsequent receipts testing priority list</li>
+              <li>Flags related party receivables for enhanced scrutiny</li>
+              <li>Compares management provision to independently computed ECL</li>
+              <li>Documents audit conclusion with quantified misstatement estimate</li>
+            </ul>
+          </div>
+          <div class="proj-section proj-section-full">
+            <div class="proj-findings">
+              <h4>Key Findings</h4>
+              <p>Top 5 customers (7% of customer base) represented 68% of overdue balances — classic Pareto concentration requiring escalated audit attention. Management's flat-rate 3% provision materially understates IFRS 9 ECL: independent lifetime loss calculation produces a 4.2% provision rate on this specific portfolio, representing an understatement of BDT 18.3 million (equivalent to 23% of reported trade receivables) — a reportable factual misstatement requiring management response and potential audit qualification consideration.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 4 -->
+    <div class="project-card reveal" data-cat="forecast" onclick="toggleProject(this)">
+      <div class="project-card-header">
+        <div class="project-num purple">04</div>
+        <div class="project-header-text">
+          <div class="project-category">Revenue Forecasting · Variance Analysis · ISA 520</div>
+          <div class="project-title">Revenue Forecasting &amp; Budget Variance Investigation Platform</div>
+          <div class="project-subtitle">Multi-model revenue forecasting (ARIMA, Prophet, Exponential Smoothing) with automated budget-vs-actual variance investigation, waterfall decomposition, and management insight reporting. Directly supports ISA 520 analytical review procedures.</div>
+        </div>
+        <div class="project-header-meta">
+          <div class="project-expand-btn">↓</div>
+          <div class="project-tools">
+            <span class="badge badge-blue">Python</span>
+            <span class="badge badge-gray">Prophet</span>
+            <span class="badge badge-green">Power BI</span>
+          </div>
+          <span class="badge badge-blue">ISA 520</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="proj-section-grid">
+          <div class="proj-section">
+            <h4>Forecasting Models Compared</h4>
+            <ul>
+              <li>ARIMA (1,1,1): Selected as best-fit via AIC/BIC model selection criteria; MAPE 4.2%</li>
+              <li>Facebook Prophet: Handles seasonality and holiday effects automatically; MAPE 5.1%</li>
+              <li>Holt-Winters Exponential Smoothing: Triple smoothing with seasonal component; MAPE 6.8%</li>
+              <li>OLS Regression: Baseline with trend and seasonal dummies; MAPE 8.3%</li>
+              <li>Ensemble: Weighted average of top 3 models; MAPE 3.9%</li>
+            </ul>
+          </div>
+          <div class="proj-section">
+            <h4>Variance Investigation Framework</h4>
+            <ul>
+              <li>Price variance = (Actual price − Budget price) × Actual volume</li>
+              <li>Volume variance = (Actual volume − Budget volume) × Budget price</li>
+              <li>Mix variance: product/channel mix shifts</li>
+              <li>Threshold: 5% deviation triggers automatic investigation flag</li>
+              <li>Auto-generated management commentary per IFRS disclosure requirements</li>
+            </ul>
+          </div>
+          <div class="proj-section">
+            <h4>Audit Analytical Review (ISA 520)</h4>
+            <ul>
+              <li>Auditor develops independent revenue expectation using ARIMA model</li>
+              <li>Compares client-reported revenue against forecast ± precision threshold</li>
+              <li>Unexplained variances >5% trigger extended substantive testing</li>
+              <li>Seasonal adjustment prevents false positives in cyclical businesses</li>
+              <li>Reduces analytical review time by estimated 65% vs manual process</li>
+            </ul>
+          </div>
+          <div class="proj-section">
+            <h4>Scenario Analysis</h4>
+            <ul>
+              <li>Base Case: ARIMA mean forecast with 95% confidence interval</li>
+              <li>Optimistic: +1.5 standard deviation scenario</li>
+              <li>Pessimistic: −1.5 standard deviation scenario</li>
+              <li>Stress Test: COVID-style demand shock modelling</li>
+              <li>Going Concern trigger: Revenue below pessimistic scenario for 2+ consecutive quarters</li>
+            </ul>
+          </div>
+          <div class="proj-section proj-section-full">
+            <div class="proj-findings">
+              <h4>Business Impact</h4>
+              <p>Ensemble model achieved MAPE of 3.9% on held-out 6-month test set — significantly outperforming management's historical budget accuracy of 11.2% MAPE. The waterfall variance bridge revealed that 78% of the total revenue shortfall was attributable to volume decline in the B2B segment rather than pricing pressure — a strategic insight that management had not identified through their standard variance reporting. Audit conclusion: Revenue is fairly stated, but management's going concern assessment should reflect the B2B volume trend; the pessimistic scenario indicates potential covenant breach within 18 months.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 5 -->
+    <div class="project-card reveal" data-cat="audit" onclick="toggleProject(this)">
+      <div class="project-card-header">
+        <div class="project-num">05</div>
+        <div class="project-header-text">
+          <div class="project-category">Internal Controls · COSO 2013 · ISA 265</div>
+          <div class="project-title">Internal Control Effectiveness Assessment &amp; Deficiency Dashboard</div>
+          <div class="project-subtitle">Structured evaluation of 48 key controls across 6 core business processes (P2P, O2C, Payroll, Fixed Assets, Treasury, Close), with automated deficiency classification, residual risk scoring, and ISA 265-compliant management letter generation.</div>
+        </div>
+        <div class="project-header-meta">
+          <div class="project-expand-btn">↓</div>
+          <div class="project-tools">
+            <span class="badge badge-blue">Power BI</span>
+            <span class="badge badge-gray">Excel</span>
+            <span class="badge badge-green">DAX</span>
+          </div>
+          <span class="badge badge-green">COSO 2013</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="proj-section-grid">
+          <div class="proj-section">
+            <h4>Control Testing Framework</h4>
+            <ul>
+              <li>COSO 2013 framework: 5 components, 17 principles mapped to 48 controls</li>
+              <li>Design effectiveness: control designed to prevent/detect the identified risk</li>
+              <li>Operating effectiveness: control operated as designed throughout the period</li>
+              <li>Scoring: 0 (Failed), 0.5 (Partial exceptions), 1 (Effective)</li>
+              <li>Criticality weighting: financial reporting impact × volume of transactions</li>
+            </ul>
+          </div>
+          <div class="proj-section">
+            <h4>Deficiency Classification</h4>
+            <ul>
+              <li>Observation: Minor exception, limited impact, no disclosure required</li>
+              <li>Significant Deficiency: Could lead to material misstatement if not corrected</li>
+              <li>Material Weakness: Reasonable possibility of material misstatement — audit opinion impacted</li>
+              <li>Residual Risk = Inherent Risk × (1 − Control Effectiveness Score)</li>
+              <li>Automatic escalation triggers for dual-classification controls</li>
+            </ul>
+          </div>
+          <div class="proj-section">
+            <h4>Processes Covered</h4>
+            <ul>
+              <li>Procure-to-Pay (P2P): 10 controls across purchasing, payables, payment</li>
+              <li>Order-to-Cash (O2C): 10 controls across orders, billing, collections</li>
+              <li>Payroll: 8 controls across HR master, calculations, payments</li>
+              <li>Fixed Assets: 8 controls across additions, depreciation, disposals</li>
+              <li>Treasury &amp; Banking: 6 controls across cash, investments, hedging</li>
+              <li>Financial Close: 6 controls across journals, reconciliations, disclosure</li>
+            </ul>
+          </div>
+          <div class="proj-section">
+            <h4>Dashboard &amp; Output Design</h4>
+            <ul>
+              <li>Executive Control Scorecard: RAG (Red/Amber/Green) by process</li>
+              <li>Deficiency Heatmap: severity × frequency matrix</li>
+              <li>Residual Risk Matrix: post-control risk by business area</li>
+              <li>Remediation Tracker: prioritised action plan with owners and deadlines</li>
+              <li>Management Letter: ISA 265-compliant Word document auto-generated</li>
+            </ul>
+          </div>
+          <div class="proj-section proj-section-full">
+            <div class="proj-findings">
+              <h4>Key Findings</h4>
+              <p>2 Material Weaknesses identified: (1) O2C — credit approval controls bypassed in 23% of transactions above the BDT 500,000 threshold, exposing an estimated BDT 8.2M in unmitigated credit risk; (2) Payroll — ghost employee testing revealed 3 inactive employee records receiving salary payments totalling BDT 420,000 during the audit period. 5 Significant Deficiencies across Treasury and Fixed Asset processes. Management Letter issued with 7 control recommendations, prioritised by residual risk impact and remediation complexity. Estimated cost of full remediation: BDT 1.2M. Estimated annual loss exposure if unremediated: BDT 12.4M.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 6 -->
+    <div class="project-card reveal" data-cat="banking risk forecast" onclick="toggleProject(this)" style="border-color: var(--accent); border-width: 2px;">
+      <div class="project-card-header" style="background: linear-gradient(135deg, #EFF6FF, #F0FDF4);">
+        <div class="project-num blue" style="background: var(--accent); color: white; width:52px; height:52px; font-size:18px;">★</div>
+        <div class="project-header-text">
+          <div class="project-category" style="color: var(--accent);">FLAGSHIP PROJECT · Banking Advisory · Risk Analytics · Sector Intelligence</div>
+          <div class="project-title">Bangladesh Banking Risk &amp; Financial Performance Analytics Platform</div>
+          <div class="project-subtitle">A consulting-grade sector analytics platform assessing financial performance, asset quality, NPL trends, capital adequacy, and liquidity risk across 30+ Bangladesh commercial banks. Combines Bangladesh Bank regulatory data with DSE-disclosed financial statements to deliver sector-wide risk intelligence — presented as a Big 4 advisory engagement to senior banking executives and audit partners.</div>
+        </div>
+        <div class="project-header-meta">
+          <div class="project-expand-btn">↓</div>
+          <div class="project-tools">
+            <span class="badge badge-blue">Python</span>
+            <span class="badge badge-gray">Power BI</span>
+            <span class="badge badge-green">R</span>
+            <span class="badge badge-amber">SQL</span>
+          </div>
+          <span class="badge badge-blue">BRPD Compliance</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="proj-section-grid">
+          <div class="proj-section">
+            <h4>Engagement Scope &amp; Data Sources</h4>
+            <ul>
+              <li>30+ listed commercial banks across 5-year panel (2019–2024)</li>
+              <li>Bangladesh Bank BRPD circulars and financial stability reports</li>
+              <li>DSE disclosed annual reports and financial statements</li>
+              <li>IMF Financial Soundness Indicators for benchmark comparison</li>
+              <li>World Bank Bangladesh financial sector assessments</li>
+              <li>600+ data points per bank across financial performance dimensions</li>
+            </ul>
+          </div>
+          <div class="proj-section">
+            <h4>Analytical Modules</h4>
+            <ul>
+              <li>Module 1 — Financial Performance: ROA, ROE, NIM, efficiency ratio, EPS trends</li>
+              <li>Module 2 — Asset Quality: NPL ratio, classified loans, provision coverage, write-offs</li>
+              <li>Module 3 — Capital Adequacy: CAR, Tier 1 ratio, leverage, Basel III compliance</li>
+              <li>Module 4 — Liquidity &amp; Funding: LDR, LCR, NSFR, deposit concentration</li>
+              <li>Module 5 — Risk Scoring: CAMELS-inspired composite risk score</li>
+              <li>Module 6 — Forecasting: NPL, profitability, deposit growth, credit growth</li>
+            </ul>
+          </div>
+          <div class="proj-section">
+            <h4>Statistical Techniques Applied</h4>
+            <ul>
+              <li>K-Means cluster analysis: peer group identification (4 clusters)</li>
+              <li>Panel data regression (fixed effects): ROA determinants</li>
+              <li>ARIMA forecasting: NPL ratio, deposit growth (2025–2027)</li>
+              <li>Correlation heatmap: 20-variable inter-ratio dependency analysis</li>
+              <li>CAMELS risk scoring: weighted composite index, bank league table</li>
+              <li>Stress testing: 3-scenario NPL shock analysis</li>
+              <li>PCA: dimensionality reduction for early warning indicator construction</li>
+            </ul>
+          </div>
+          <div class="proj-section">
+            <h4>Audit &amp; Advisory Applications</h4>
+            <ul>
+              <li>Audit Planning: Risk-ranked bank list for proportionate engagement scoping</li>
+              <li>Going Concern: Early warning indicators trigger enhanced assessment</li>
+              <li>NPL Provisioning: Sector benchmarks support provision adequacy testing</li>
+              <li>Analytical Review: Cross-sectional peer comparison detects outlier ratios</li>
+              <li>Capital Adequacy: BRPD regulatory compliance monitoring</li>
+              <li>Regulatory Reporting: CAMELS submission support for Bangladesh Bank</li>
+            </ul>
+          </div>
+          <div class="proj-section proj-section-full">
+            <div class="proj-findings">
+              <h4>Executive Findings &amp; Recommendations</h4>
+              <p><strong>Cluster Analysis:</strong> K-Means revealed two dominant cohorts. Cluster A (state-owned + legacy private banks, n=12) exhibits average NPL ratio of 14.3% — 3.8× higher than Cluster B (new-generation private banks, n=18) at 3.8%. Cluster A's provision coverage (61% average) falls materially below Bangladesh Bank's 100% requirement. <strong>ARIMA Forecast:</strong> Sector-wide NPL ratio projected to rise to 9.2% by Q4 2025 and 10.1% by Q4 2026, driven by COVID-era restructured loan normalisation. <strong>Stress Test:</strong> Under the adverse scenario (NPL +3pp shock), 4 banks would fall below 10% minimum CAR threshold, requiring regulatory intervention. <strong>Recommendation:</strong> Audit procedures for Cluster A banks should expand loan portfolio testing sample sizes to minimum 40% by value, with direct customer confirmation for all accounts above BDT 100M.</p>
+            </div>
+            <div class="proj-impact-tags" style="margin-top:16px">
+              <span class="proj-impact-tag audit">Bangladesh Bank BRPD</span>
+              <span class="proj-impact-tag risk">NPL Analytics</span>
+              <span class="proj-impact-tag data">CAMELS Framework</span>
+              <span class="proj-impact-tag finance">Basel III Capital</span>
+              <span class="proj-impact-tag audit">Going Concern Assessment</span>
+              <span class="proj-impact-tag risk">Sector Benchmarking</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     VISUAL ANALYTICS SHOWCASE
+==================================================== -->
+<section id="analytics" class="section">
+  <div class="container">
+    <div class="label">Visual Analytics Lab</div>
+    <h2 class="section-title">Advanced Analytics Visualisations</h2>
+    <div class="divider-rule"></div>
+    <p class="section-sub">Interactive analytical components demonstrating capability in fraud detection, risk modelling, financial forecasting, and business intelligence — built with HTML, SVG, and JavaScript to replicate dashboard environments used in Big 4 engagements.</p>
+    <div class="analytics-grid reveal" style="margin-top:40px">
+
+      <!-- FRAUD HEATMAP -->
+      <div class="analytics-card">
+        <div class="analytics-card-title">Financial Statement Fraud Risk Heatmap</div>
+        <div class="analytics-card-sub">XGBoost fraud risk scores across 64 simulated companies (n=500 dataset). Darker = higher risk.</div>
+        <div class="heatmap-grid" id="heatmap"></div>
+        <div class="heatmap-legend">
+          <span>Low Risk</span>
+          <div class="heatmap-gradient"></div>
+          <span>High Risk</span>
+        </div>
+      </div>
+
+      <!-- RISK MATRIX -->
+      <div class="analytics-card">
+        <div class="analytics-card-title">Audit Risk Matrix — Client Portfolio</div>
+        <div class="analytics-card-sub">Inherent Risk (Y-axis) vs Control Risk (X-axis). Dots = individual audit clients.</div>
+        <div class="risk-matrix-wrap">
+          <div class="risk-matrix-grid" id="riskMatrix"></div>
+          <div class="rm-axes">
+            <span>Low Inherent Risk</span>
+            <span>High Inherent Risk</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:12px;font-size:11px;color:var(--muted)">
+          <span><span style="display:inline-block;width:10px;height:10px;background:rgba(5,150,105,0.3);border-radius:2px;margin-right:5px"></span>Low</span>
+          <span><span style="display:inline-block;width:10px;height:10px;background:rgba(217,119,6,0.35);border-radius:2px;margin-right:5px"></span>Medium</span>
+          <span><span style="display:inline-block;width:10px;height:10px;background:rgba(220,38,38,0.4);border-radius:2px;margin-right:5px"></span>High</span>
+          <span><span style="display:inline-block;width:10px;height:10px;background:rgba(153,27,27,0.55);border-radius:2px;margin-right:5px"></span>Critical</span>
+        </div>
+      </div>
+
+      <!-- ROC CURVE + CONFUSION MATRIX -->
+      <div class="analytics-card">
+        <div class="analytics-card-title">Model Performance — ROC Curves &amp; Confusion Matrix</div>
+        <div class="analytics-card-sub">Logistic Regression (blue), Random Forest (green), XGBoost (amber) — fraud detection models</div>
+        <div style="display:flex;gap:24px;align-items:flex-start">
+          <div style="flex:1">
+            <svg class="roc-svg" viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+              <!-- Grid -->
+              <rect x="30" y="10" width="160" height="140" fill="none" stroke="#E5E7EB" stroke-width="1"/>
+              <line x1="30" y1="50" x2="190" y2="50" stroke="#F3F4F6" stroke-width="0.5"/>
+              <line x1="30" y1="90" x2="190" y2="90" stroke="#F3F4F6" stroke-width="0.5"/>
+              <line x1="30" y1="130" x2="190" y2="130" stroke="#F3F4F6" stroke-width="0.5"/>
+              <line x1="70" y1="10" x2="70" y2="150" stroke="#F3F4F6" stroke-width="0.5"/>
+              <line x1="110" y1="10" x2="110" y2="150" stroke="#F3F4F6" stroke-width="0.5"/>
+              <line x1="150" y1="10" x2="150" y2="150" stroke="#F3F4F6" stroke-width="0.5"/>
+              <!-- Random baseline -->
+              <line x1="30" y1="150" x2="190" y2="10" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="3,3"/>
+              <!-- LR curve -->
+              <path d="M30,150 L50,120 L70,95 L90,72 L110,55 L130,40 L150,30 L170,22 L190,10" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+              <!-- RF curve -->
+              <path d="M30,150 L50,108 L70,78 L90,55 L110,38 L130,26 L150,18 L170,14 L190,10" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round"/>
+              <!-- XGB curve -->
+              <path d="M30,150 L50,100 L70,65 L90,42 L110,27 L130,18 L150,13 L170,11 L190,10" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Labels -->
+              <text x="15" y="155" font-size="8" fill="#9CA3AF">0</text>
+              <text x="15" y="12" font-size="8" fill="#9CA3AF">1</text>
+              <text x="28" y="165" font-size="8" fill="#9CA3AF">0</text>
+              <text x="186" y="165" font-size="8" fill="#9CA3AF">1</text>
+              <text x="60" y="170" font-size="7" fill="#6B7280">False Positive Rate</text>
+              <!-- AUC labels -->
+              <text x="155" y="80" font-size="7" fill="#D97706" font-weight="bold">XGB 0.92</text>
+              <text x="155" y="95" font-size="7" fill="#059669">RF 0.88</text>
+              <text x="155" y="110" font-size="7" fill="#2563EB">LR 0.79</text>
+            </svg>
+          </div>
+          <div class="cm-wrap" style="flex-direction:column;align-items:flex-start">
+            <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:8px">XGBoost — Best Model</div>
+            <div class="cm-grid">
+              <div class="cm-cell cm-tp"><div class="cm-val">412</div><div class="cm-lbl">TP</div></div>
+              <div class="cm-cell cm-fp"><div class="cm-val">31</div><div class="cm-lbl">FP</div></div>
+              <div class="cm-cell cm-fn"><div class="cm-val">24</div><div class="cm-lbl">FN</div></div>
+              <div class="cm-cell cm-tn"><div class="cm-val">33</div><div class="cm-lbl">TN</div></div>
+            </div>
+            <div class="cm-stats" style="margin-top:12px;min-width:120px">
+              <div class="cm-stat"><span class="cm-stat-label">Accuracy</span><span class="cm-stat-val">89%</span></div>
+              <div class="cm-stat"><span class="cm-stat-label">Precision</span><span class="cm-stat-val">87%</span></div>
+              <div class="cm-stat"><span class="cm-stat-label">Recall</span><span class="cm-stat-val">94%</span></div>
+              <div class="cm-stat"><span class="cm-stat-label">F1 Score</span><span class="cm-stat-val">0.91</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NPL TREND -->
+      <div class="analytics-card">
+        <div class="analytics-card-title">Bangladesh Banking — NPL Trend &amp; Forecast</div>
+        <div class="analytics-card-sub">Sector NPL ratio 2019–2024 (actual) + 2025–2027 ARIMA forecast with 95% CI</div>
+        <div class="npl-chart">
+          <div class="npl-bars" id="nplBars"></div>
+          <div class="npl-legend">
+            <span><span class="legend-dot" style="background:var(--accent)"></span>Actual NPL %</span>
+            <span><span class="legend-dot" style="background:var(--warning);opacity:0.7"></span>Forecast (ARIMA)</span>
+            <span><span class="legend-dot" style="background:var(--danger)"></span>Stress Scenario</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVENUE FORECAST -->
+      <div class="analytics-card">
+        <div class="analytics-card-title">Revenue Forecasting — Actual vs Forecast vs Budget</div>
+        <div class="analytics-card-sub">12-month revenue performance with ARIMA ensemble forecast (BDT Millions)</div>
+        <div class="forecast-chart">
+          <svg class="forecast-svg" viewBox="0 0 380 160" xmlns="http://www.w3.org/2000/svg">
+            <!-- Grid lines -->
+            <line x1="40" y1="10" x2="370" y2="10" stroke="#F3F4F6" stroke-width="1"/>
+            <line x1="40" y1="40" x2="370" y2="40" stroke="#F3F4F6" stroke-width="1"/>
+            <line x1="40" y1="70" x2="370" y2="70" stroke="#F3F4F6" stroke-width="1"/>
+            <line x1="40" y1="100" x2="370" y2="100" stroke="#F3F4F6" stroke-width="1"/>
+            <line x1="40" y1="130" x2="370" y2="130" stroke="#E5E7EB" stroke-width="1"/>
+            <!-- Y labels -->
+            <text x="5" y="133" font-size="8" fill="#9CA3AF">150</text>
+            <text x="5" y="103" font-size="8" fill="#9CA3AF">200</text>
+            <text x="5" y="73" font-size="8" fill="#9CA3AF">250</text>
+            <text x="5" y="43" font-size="8" fill="#9CA3AF">300</text>
+            <text x="5" y="13" font-size="8" fill="#9CA3AF">350</text>
+            <!-- Confidence band -->
+            <path d="M220,68 L248,62 L276,55 L304,48 L332,42 L360,36 L360,55 L332,62 L304,68 L276,73 L248,78 L220,82 Z" fill="rgba(37,99,235,0.08)"/>
+            <!-- Budget line (dashed) -->
+            <path d="M50,105 L78,100 L106,92 L134,86 L162,80 L190,75 L218,70 L246,65 L274,60 L302,57 L330,53 L358,49" fill="none" stroke="#D1D5DB" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <!-- Actual line -->
+            <path d="M50,108 L78,102 L106,95 L134,88 L162,82 L190,78 L218,72 L246,68" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Forecast line -->
+            <path d="M246,68 L274,60 L302,53 L330,47 L358,41" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="5,3"/>
+            <!-- Data points (actual) -->
+            <circle cx="50" cy="108" r="3" fill="white" stroke="#2563EB" stroke-width="2"/>
+            <circle cx="78" cy="102" r="3" fill="white" stroke="#2563EB" stroke-width="2"/>
+            <circle cx="106" cy="95" r="3" fill="white" stroke="#2563EB" stroke-width="2"/>
+            <circle cx="134" cy="88" r="3" fill="white" stroke="#2563EB" stroke-width="2"/>
+            <circle cx="162" cy="82" r="3" fill="white" stroke="#2563EB" stroke-width="2"/>
+            <circle cx="190" cy="78" r="3" fill="white" stroke="#2563EB" stroke-width="2"/>
+            <circle cx="218" cy="72" r="3" fill="white" stroke="#2563EB" stroke-width="2"/>
+            <circle cx="246" cy="68" r="4" fill="#2563EB" stroke="white" stroke-width="2"/>
+            <!-- Forecast points -->
+            <circle cx="274" cy="60" r="3" fill="white" stroke="#D97706" stroke-width="2"/>
+            <circle cx="302" cy="53" r="3" fill="white" stroke="#D97706" stroke-width="2"/>
+            <circle cx="330" cy="47" r="3" fill="white" stroke="#D97706" stroke-width="2"/>
+            <circle cx="358" cy="41" r="3" fill="white" stroke="#D97706" stroke-width="2"/>
+            <!-- Month labels -->
+            <text x="47" y="148" font-size="7" fill="#9CA3AF">Jan</text>
+            <text x="75" y="148" font-size="7" fill="#9CA3AF">Feb</text>
+            <text x="103" y="148" font-size="7" fill="#9CA3AF">Mar</text>
+            <text x="131" y="148" font-size="7" fill="#9CA3AF">Apr</text>
+            <text x="159" y="148" font-size="7" fill="#9CA3AF">May</text>
+            <text x="187" y="148" font-size="7" fill="#9CA3AF">Jun</text>
+            <text x="215" y="148" font-size="7" fill="#9CA3AF">Jul</text>
+            <text x="243" y="148" font-size="7" fill="#9CA3AF">Aug</text>
+            <text x="271" y="148" font-size="7" fill="#D97706">Sep*</text>
+            <text x="299" y="148" font-size="7" fill="#D97706">Oct*</text>
+            <text x="327" y="148" font-size="7" fill="#D97706">Nov*</text>
+            <text x="355" y="148" font-size="7" fill="#D97706">Dec*</text>
+            <!-- Annotation -->
+            <line x1="246" y1="20" x2="246" y2="68" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="2,2"/>
+            <text x="210" y="18" font-size="7" fill="#9CA3AF">Forecast starts ↑</text>
+            <!-- Legend -->
+            <line x1="55" y1="155" x2="75" y2="155" stroke="#2563EB" stroke-width="2"/>
+            <text x="77" y="158" font-size="7" fill="#6B7280">Actual</text>
+            <line x1="115" y1="155" x2="135" y2="155" stroke="#D97706" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="137" y="158" font-size="7" fill="#6B7280">Forecast</text>
+            <line x1="180" y1="155" x2="200" y2="155" stroke="#D1D5DB" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <text x="202" y="158" font-size="7" fill="#6B7280">Budget</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- VARIANCE WATERFALL -->
+      <div class="analytics-card">
+        <div class="analytics-card-title">Variance Waterfall — Budget to Actual Bridge</div>
+        <div class="analytics-card-sub">Revenue variance decomposition: price, volume, mix, and other factors (BDT M)</div>
+        <div id="waterfall"></div>
+      </div>
+
+      <!-- EXEC KPI BOARD -->
+      <div class="analytics-card">
+        <div class="analytics-card-title">Executive KPI Board — Banking Sector Health</div>
+        <div class="analytics-card-sub">Real-time sector performance monitoring across 30+ commercial banks, simulated data</div>
+        <div class="exec-kpi-board">
+          <div class="ekpi">
+            <div class="ekpi-label">Avg NPL Ratio</div>
+            <div class="ekpi-val">8.2%</div>
+            <div class="ekpi-trend trend-down">↑ +0.4pp YoY (adverse)</div>
+            <svg class="ekpi-spark" viewBox="0 0 80 32"><polyline points="0,28 16,24 32,26 48,20 64,23 80,19" fill="none" stroke="#DC2626" stroke-width="1.5"/></svg>
+          </div>
+          <div class="ekpi">
+            <div class="ekpi-label">Avg CAR</div>
+            <div class="ekpi-val">11.8%</div>
+            <div class="ekpi-trend trend-up">↑ +0.2pp vs 10% min</div>
+            <svg class="ekpi-spark" viewBox="0 0 80 32"><polyline points="0,24 16,22 32,25 48,21 64,20 80,18" fill="none" stroke="#059669" stroke-width="1.5"/></svg>
+          </div>
+          <div class="ekpi">
+            <div class="ekpi-label">Avg ROA</div>
+            <div class="ekpi-val">1.1%</div>
+            <div class="ekpi-trend">→ Stable vs prior year</div>
+            <svg class="ekpi-spark" viewBox="0 0 80 32"><polyline points="0,18 16,20 32,17 48,19 64,18 80,17" fill="none" stroke="#2563EB" stroke-width="1.5"/></svg>
+          </div>
+          <div class="ekpi">
+            <div class="ekpi-label">Provision Coverage</div>
+            <div class="ekpi-val">73%</div>
+            <div class="ekpi-trend trend-down">↓ Below 100% BB target</div>
+            <svg class="ekpi-spark" viewBox="0 0 80 32"><polyline points="0,14 16,17 32,19 48,22 64,24 80,26" fill="none" stroke="#DC2626" stroke-width="1.5"/></svg>
+          </div>
+          <div class="ekpi">
+            <div class="ekpi-label">Loan/Deposit Ratio</div>
+            <div class="ekpi-val">79%</div>
+            <div class="ekpi-trend trend-up">✓ Within BRPD limit</div>
+            <svg class="ekpi-spark" viewBox="0 0 80 32"><polyline points="0,20 16,19 32,21 48,18 64,20 80,19" fill="none" stroke="#059669" stroke-width="1.5"/></svg>
+          </div>
+          <div class="ekpi">
+            <div class="ekpi-label">High Risk Banks</div>
+            <div class="ekpi-val">4</div>
+            <div class="ekpi-trend trend-down">↑ 2 new vs prior year</div>
+            <svg class="ekpi-spark" viewBox="0 0 80 32"><polyline points="0,26 16,25 32,24 48,22 64,20 80,16" fill="none" stroke="#D97706" stroke-width="1.5"/></svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     BI LAB
+==================================================== -->
+<section id="bilab">
+  <div class="container">
+    <div class="label">Technical Proficiency</div>
+    <h2 class="section-title" style="color:white">Business Intelligence Lab</h2>
+    <div class="divider-rule"></div>
+    <div class="bilab-grid">
+      <div>
+        <p class="bilab-desc">
+          The modern auditor and risk advisor is expected to command a full analytics toolchain — from <strong>data extraction and transformation</strong> through <strong>statistical modelling</strong> to <strong>interactive dashboard presentation</strong>. My technology stack is built specifically around the tools deployed in Big 4 audit analytics, forensic, and advisory engagements.
+        </p>
+        <div class="skill-bars">
+          <div class="skill-bar-item">
+            <div class="skill-bar-header"><span class="skill-bar-name">Python (pandas, scikit-learn, statsmodels)</span><span class="skill-bar-pct">85%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill accent" data-width="85" style="width:0%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header"><span class="skill-bar-name">Power BI (DAX, Power Query, M)</span><span class="skill-bar-pct">88%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill accent" data-width="88" style="width:0%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header"><span class="skill-bar-name">R (ggplot2, tidyverse, caret)</span><span class="skill-bar-pct">82%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill green" data-width="82" style="width:0%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header"><span class="skill-bar-name">SQL (PostgreSQL, joins, window functions)</span><span class="skill-bar-pct">78%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill purple" data-width="78" style="width:0%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header"><span class="skill-bar-name">Excel (Power Query, VBA, advanced formulas)</span><span class="skill-bar-pct">92%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill green" data-width="92" style="width:0%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header"><span class="skill-bar-name">Machine Learning (XGBoost, RF, Clustering)</span><span class="skill-bar-pct">75%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill amber" data-width="75" style="width:0%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header"><span class="skill-bar-name">Statistical Forecasting (ARIMA, Prophet, ETS)</span><span class="skill-bar-pct">83%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill amber" data-width="83" style="width:0%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header"><span class="skill-bar-name">Tableau / SPSS</span><span class="skill-bar-pct">72%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill purple" data-width="72" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="bilab-right">
+        <div class="tool-card">
+          <div class="tool-icon">🐍</div>
+          <div class="tool-info">
+            <div class="tool-name">Python — Data Science Stack</div>
+            <div class="tool-use">Fraud detection ML models, time series forecasting, statistical analysis, SHAP explainability</div>
+          </div>
+          <div class="tool-proficiency">
+            <div class="tool-level" style="color:#2563EB">Advanced</div>
+            <div class="tool-dots">
+              <div class="tool-dot dot-filled"></div><div class="tool-dot dot-filled"></div>
+              <div class="tool-dot dot-filled"></div><div class="tool-dot dot-filled"></div>
+              <div class="tool-dot dot-empty"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">📊</div>
+          <div class="tool-info">
+            <div class="tool-name">Power BI — Enterprise Analytics</div>
+            <div class="tool-use">Audit risk dashboards, banking sector KPIs, DAX measures, Power Query data transformation</div>
+          </div>
+          <div class="tool-proficiency">
+            <div class="tool-level" style="color:#059669">Advanced</div>
+            <div class="tool-dots">
+              <div class="tool-dot dot-filled"></div><div class="tool-dot dot-filled"></div>
+              <div class="tool-dot dot-filled"></div><div class="tool-dot dot-filled"></div>
+              <div class="tool-dot dot-filled"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">📈</div>
+          <div class="tool-info">
+            <div class="tool-name">R — Statistical Computing</div>
+            <div class="tool-use">Panel regression, cluster analysis, hypothesis testing, research publication analytics</div>
+          </div>
+          <div class="tool-proficiency">
+            <div class="tool-level" style="color:#7C3AED">Advanced</div>
+            <div class="tool-dots">
+              <div class="tool-dot dot-filled"></div><div class="tool-dot dot-filled"></div>
+              <div class="tool-dot dot-filled"></div><div class="tool-dot dot-filled"></div>
+              <div class="tool-dot dot-empty"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">🗃️</div>
+          <div class="tool-info">
+            <div class="tool-name">SQL — Data Engineering</div>
+            <div class="tool-use">AR aging schedules, credit risk queries, window functions for audit sampling, stored procedures</div>
+          </div>
+          <div class="tool-proficiency">
+            <div class="tool-level" style="color:#D97706">Proficient</div>
+            <div class="tool-dots">
+              <div class="tool-dot dot-filled"></div><div class="tool-dot dot-filled"></div>
+              <div class="tool-dot dot-filled"></div><div class="tool-dot dot-empty"></div>
+              <div class="tool-dot dot-empty"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">📗</div>
+          <div class="tool-info">
+            <div class="tool-name">Excel — Audit Workbooks</div>
+            <div class="tool-use">Materiality calculations, sampling models, financial statement analytics, Power Query pipelines</div>
+          </div>
+          <div class="tool-proficiency">
+            <div class="tool-level" style="color:#059669">Expert</div>
+            <div class="tool-dots">
+              <div class="tool-dot dot-filled"></div><div class="tool-dot dot-filled"></div>
+              <div class="tool-dot dot-filled"></div><div class="tool-dot dot-filled"></div>
+              <div class="tool-dot dot-filled"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     SKILLS MATRIX
+==================================================== -->
+<section id="skills" class="section">
+  <div class="container">
+    <div class="label">Capability Matrix</div>
+    <h2 class="section-title">Professional Skills Overview</h2>
+    <div class="divider-rule"></div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px">
+      <div class="skill-category reveal">
+        <div class="skill-cat-title"><div class="skill-cat-icon blue">🔍</div> Audit &amp; Assurance Skills</div>
+        <div class="skill-pill-grid">
+          <span class="skill-pill expert">Audit Risk Assessment</span>
+          <span class="skill-pill expert">ISA Standards (240/300/315/520)</span>
+          <span class="skill-pill expert">Financial Statement Analysis</span>
+          <span class="skill-pill expert">Internal Controls (COSO)</span>
+          <span class="skill-pill">Materiality Assessment</span>
+          <span class="skill-pill">Substantive Testing</span>
+          <span class="skill-pill">Analytical Review Procedures</span>
+          <span class="skill-pill">Going Concern Evaluation</span>
+          <span class="skill-pill">Audit Documentation</span>
+          <span class="skill-pill">Working Paper Preparation</span>
+          <span class="skill-pill">IFRS / IAS Standards</span>
+          <span class="skill-pill">ICAB CA Framework</span>
+        </div>
+      </div>
+      <div class="skill-category reveal reveal-delay-1">
+        <div class="skill-cat-title"><div class="skill-cat-icon green">📊</div> Analytics &amp; Data Science Skills</div>
+        <div class="skill-pill-grid">
+          <span class="skill-pill expert">Statistical Modelling</span>
+          <span class="skill-pill expert">Machine Learning</span>
+          <span class="skill-pill expert">Time Series Forecasting</span>
+          <span class="skill-pill expert">Anomaly Detection</span>
+          <span class="skill-pill">Regression Analysis</span>
+          <span class="skill-pill">Cluster Analysis (K-Means)</span>
+          <span class="skill-pill">ARIMA / Prophet / ETS</span>
+          <span class="skill-pill">Feature Engineering</span>
+          <span class="skill-pill">SHAP Explainability</span>
+          <span class="skill-pill">Variance Analysis</span>
+          <span class="skill-pill">Data Visualisation</span>
+          <span class="skill-pill">Research Methodology</span>
+        </div>
+      </div>
+      <div class="skill-category reveal reveal-delay-2">
+        <div class="skill-cat-title"><div class="skill-cat-icon amber">⚙️</div> Technology &amp; Tools</div>
+        <div class="skill-pill-grid">
+          <span class="skill-pill expert">Python</span>
+          <span class="skill-pill expert">Power BI / DAX</span>
+          <span class="skill-pill expert">Excel / Power Query</span>
+          <span class="skill-pill expert">R / tidyverse</span>
+          <span class="skill-pill">SQL / PostgreSQL</span>
+          <span class="skill-pill">SPSS</span>
+          <span class="skill-pill">Tableau</span>
+          <span class="skill-pill">Git / GitHub</span>
+          <span class="skill-pill">Jupyter Notebook</span>
+        
+          <span class="skill-pill">XGBoost / LightGBM</span>
+          <span class="skill-pill">statsmodels</span>
+        </div>
+      </div>
+      <div class="skill-category reveal reveal-delay-3">
+        <div class="skill-cat-title"><div class="skill-cat-icon purple">💼</div> Consulting &amp; Professional Skills</div>
+        <div class="skill-pill-grid">
+          
+          <span class="skill-pill expert">Financial Reporting</span>
+          <span class="skill-pill expert">Business Intelligence</span>
+          <span class="skill-pill">Report Documentation</span>
+          <span class="skill-pill">Executive Presentations</span>
+          <span class="skill-pill">Project Management</span>
+          <span class="skill-pill">Report Writing</span>
+         
+          
+          
+          <span class="skill-pill">Professional Scepticism</span>
+        </div>
+      </div>
+    </div>
+
+    
+<!-- ====================================================
+     CERTIFICATIONS
+==================================================== -->
+<section id="certs" class="section">
+  <div class="container">
+    <div class="label">Professional Development</div>
+    <h2 class="section-title">Certifications &amp; Simulations</h2>
+    <div class="divider-rule"></div>
+    <p class="section-sub">Completed professional development programmes with global Big 4 firms alongside the ICAB Chartered Accountancy qualification — building a portfolio of credentials that demonstrate real-world professional readiness.</p>
+    <div class="cert-grid reveal" style="margin-top:40px">
+      <div class="cert-card earned ey-color">
+        <div class="cert-logo-wrap"><div class="cert-firm ey">EY</div></div>
+        <div class="cert-name">Audit Job Simulation</div>
+        <div class="cert-type">Audit &amp; Assurance · ISA 300 · Risk Assessment · Forage Platform</div>
+        <span class="cert-status status-completed">✓ Completed</span>
+      </div>
+      <div class="cert-card earned ey-color">
+        <div class="cert-logo-wrap"><div class="cert-firm ey">EY</div></div>
+        <div class="cert-name">Technology Risk Simulation</div>
+        <div class="cert-type">IT Risk Advisory · ITGCs · Cyber Risk Assessment · Forage</div>
+        <span class="cert-status status-completed">✓ Completed</span>
+      </div>
+      <div class="cert-card earned kpmg-color">
+        <div class="cert-logo-wrap"><div class="cert-firm kpmg">KPMG</div></div>
+        <div class="cert-name">Audit Simulation</div>
+        <div class="cert-type">Analytical Review · Materiality · Substantive Testing · Forage</div>
+        <span class="cert-status status-completed">✓ Completed</span>
+      </div>
+      <div class="cert-card earned deloitte-color">
+        <div class="cert-logo-wrap"><div class="cert-firm deloitte">Deloitte</div></div>
+        <div class="cert-name">Data Analytics Simulation</div>
+        <div class="cert-type">Business Analytics · Python · Excel · Client Dashboards · Forage</div>
+        <span class="cert-status status-completed">✓ Completed</span>
+      </div>
+      <div class="cert-card earned blue">
+        <div class="cert-logo-wrap"><div class="cert-firm icab">ICAB</div></div>
+        <div class="cert-name">Certificate Level — 5 Papers</div>
+        <div class="cert-type">Financial Accounting · Statistics · Economics · Law · IT · May 2026</div>
+        <span class="cert-status status-completed">✓ Completed</span>
+      </div>
+      <div class="cert-card planned planned-color">
+        <div class="cert-logo-wrap"><div class="cert-firm" style="color:var(--muted);font-size:18px">ACCA</div></div>
+        <div class="cert-name">ACCA Qualification</div>
+        <div class="cert-type">International Professional Accountancy · Future Target</div>
+        <span class="cert-status status-planned">◇ Planned</span>
+      </div>
+      <div class="cert-card planned planned-color">
+        <div class="cert-logo-wrap"><div class="cert-firm" style="color:var(--muted);font-size:18px">CISA</div></div>
+        <div class="cert-name">Certified Information Systems Auditor</div>
+        <div class="cert-type">IT Audit · ISACA · Future Certification Target</div>
+        <span class="cert-status status-planned">◇ Planned</span>
+      </div>
+      <div class="cert-card planned planned-color">
+        <div class="cert-logo-wrap"><div class="cert-firm" style="color:var(--muted);font-size:18px">PL-300</div></div>
+        <div class="cert-name">Microsoft Power BI Data Analyst</div>
+        <div class="cert-type">Power BI Certification · Microsoft · PL-300 Exam</div>
+        <span class="cert-status status-planned">◇ Planned</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     THOUGHT LEADERSHIP
+==================================================== -->
+<section id="thought" class="section">
+  <div class="container">
+    <div class="label">Thought Leadership</div>
+    <h2 class="section-title">Professional Insights &amp; Analysis</h2>
+    <div class="divider-rule"></div>
+    <p class="section-sub">Perspectives on the transformation of audit, the rise of analytics in assurance, and the evolving landscape of financial risk in Bangladesh's economy — written for practitioners and future Big 4 professionals.</p>
+    <div class="article-grid reveal" style="margin-top:40px">
+      <div class="article-card">
+        <div class="article-thumb article-thumb-1">📊</div>
+        <div class="article-body">
+          <div class="article-category">Audit Analytics</div>
+          <div class="article-title">How Machine Learning Is Reshaping Audit Risk Assessment in Big 4 Firms</div>
+          <div class="article-preview">Traditional risk assessment applies professional judgement to a limited set of financial ratios. The next generation of audit — already deployed by EY, KPMG, and Deloitte — uses ensemble models to screen entire transaction populations. What does this mean for CA candidates entering the profession today?</div>
+          <div class="article-meta"><span>2026 · Audit Analytics Series</span><span class="article-read">Read Draft →</span></div>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="article-thumb article-thumb-2">🏦</div>
+        <div class="article-body">
+          <div class="article-category">Bangladesh Finance</div>
+          <div class="article-title">NPL Crisis in Bangladesh Banking: What the Data Actually Reveals</div>
+          <div class="article-preview">Official NPL ratios systematically understate true credit quality deterioration when rescheduled and restructured loans are excluded from classification. A data-driven analysis of Bangladesh Bank BRPD data reveals structural vulnerabilities that every auditor working in the financial sector must understand.</div>
+          <div class="article-meta"><span>2026 · Banking Analytics Series</span><span class="article-read">Read Draft →</span></div>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="article-thumb article-thumb-3">🤖</div>
+        <div class="article-body">
+          <div class="article-category">Future of Audit</div>
+          <div class="article-title">AI in External Audit: From Sampling to Full Population Testing</div>
+          <div class="article-preview">The fundamental audit assumption — that testing a sample provides evidence about a population — is being replaced. AI-enabled audit platforms now test 100% of transactions. This shift raises new questions about what auditor judgement looks like when the computers have already flagged every anomaly.</div>
+          <div class="article-meta"><span>2026 · Technology Series</span><span class="article-read">Read Draft →</span></div>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="article-thumb article-thumb-4">📋</div>
+        <div class="article-body">
+          <div class="article-category">CA Career</div>
+          <div class="article-title">Why a Statistics Degree is the Ideal Foundation for Chartered Accountancy</div>
+          <div class="article-preview">The CA profession increasingly demands comfort with uncertainty quantification, sampling theory, and statistical interpretation. A statistics background provides precisely these foundations — making the stats-to-CA pathway exceptionally well-aligned with modern audit, advisory, and financial analytics careers.</div>
+          <div class="article-meta"><span>2026 · Career Insights</span><span class="article-read">Read Draft →</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     CONTACT
+==================================================== -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="label" style="justify-content:center">Let's Connect</div>
+      <h2 class="section-title">Open to Audit Analytics &amp;<br>Articleship Opportunities</h2>
+      <div class="divider-rule" style="margin:20px auto 40px"></div>
+      <p class="section-sub">I am actively seeking CA Articleship positions and entry-level Audit Analytics, Risk Advisory, or Business Intelligence roles at Big 4 firms and leading CA practices in Bangladesh. If you are a recruiter, audit partner, or advisory professional, I would welcome the opportunity to connect.</p>
+      <div class="contact-cards reveal">
+        <div class="contact-card">
+          <div class="contact-card-icon">✉️</div>
+          <div class="contact-card-label">Email</div>
+          <div class="contact-card-val">tanzila.tanjim<br>@email.com</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">🔗</div>
+          <div class="contact-card-label">LinkedIn</div>
+          <div class="contact-card-val">linkedin.com/in/<br>tanzila-tanjim</div>
+        </div>
+        
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">📄</div>
+          <div class="contact-card-label">Resume</div>
+          <div class="contact-card-val">Download CV<br>(PDF)</div>
+        </div>
+      </div>
+      <div class="seeking-banner reveal">
+        <div class="seeking-title">Currently Seeking</div>
+        <div class="seeking-text">CA Articleship · Audit Associate · Audit Analytics Analyst · Risk Advisory Analyst<br>Big 4 Firms &amp; Leading CA Practices · Bangladesh · 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Tanzila<span>.</span></div>
+    <div class="footer-note">Statistics Graduate · ICAB CA Candidate · Audit Analytics Professional · © 2026</div>
+  </div>
+</footer>
+
+<!-- ====================================================
+     JAVASCRIPT
+==================================================== -->
+<script>
+// NAVBAR SCROLL
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// REVEAL ANIMATIONS
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => revealObs.observe(el));
+
+// ANIMATED COUNTERS
+function animateCounter(el) {
+  const target = parseInt(el.getAttribute('data-count'));
+  const duration = 1500;
+  const step = target / (duration / 16);
+  let current = 0;
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = Math.floor(current);
+    if (current >= target) clearInterval(timer);
+  }, 16);
+}
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('[data-count]').forEach(animateCounter);
+      counterObs.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+const heroSection = document.getElementById('hero');
+if (heroSection) counterObs.observe(heroSection);
+
+// ANIMATE SKILL BARS
+const skillObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-bar-fill, .icab-progress-fill').forEach(bar => {
+        const w = bar.getAttribute('data-width') || '0';
+        setTimeout(() => { bar.style.width = w + '%'; }, 200);
+      });
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('#bilab, #icab').forEach(s => skillObs.observe(s));
+
+// PROJECT TOGGLE
+function toggleProject(card) {
+  const isExpanded = card.classList.contains('expanded');
+  document.querySelectorAll('.project-card.expanded').forEach(c => c.classList.remove('expanded'));
+  if (!isExpanded) card.classList.add('expanded');
+}
+
+// PROJECT FILTER
+function filterProj(cat, tab) {
+  document.querySelectorAll('.project-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  document.querySelectorAll('.project-card').forEach(card => {
+    if (cat === 'all') { card.style.display = ''; }
+    else {
+      const cats = card.getAttribute('data-cat') || '';
+      card.style.display = cats.includes(cat) ? '' : 'none';
+    }
+  });
+}
+
+// FRAUD HEATMAP
+const heatmapData = [
+  [2,3,5,7,4,8,9,6],[1,4,6,8,3,7,9,5],[3,5,7,9,6,8,4,2],
+  [0,3,5,7,9,6,8,4],[2,4,6,8,5,7,3,1],[4,6,8,7,9,5,3,2],
+  [1,3,5,7,8,6,4,2],[5,7,9,8,6,4,2,3]
+];
+const heatmapEl = document.getElementById('heatmap');
+if (heatmapEl) {
+  heatmapData.forEach(row => {
+    row.forEach(val => {
+      const cell = document.createElement('div');
+      cell.className = `heatmap-cell heat-${val}`;
+      cell.title = `Risk Score: ${(val/9*100).toFixed(0)}%`;
+      heatmapEl.appendChild(cell);
+    });
+  });
+}
+
+// RISK MATRIX
+const rmEl = document.getElementById('riskMatrix');
+if (rmEl) {
+  const levels = [
+    ['rm-critical','rm-critical','rm-critical','rm-high','rm-high'],
+    ['rm-critical','rm-critical','rm-high','rm-high','rm-med'],
+    ['rm-high','rm-high','rm-med','rm-med','rm-low'],
+    ['rm-high','rm-med','rm-med','rm-low','rm-low'],
+    ['rm-med','rm-med','rm-low','rm-low','rm-low']
+  ];
+  levels.forEach(row => {
+    row.forEach(cls => {
+      const cell = document.createElement('div');
+      cell.className = `rm-cell ${cls}`;
+      rmEl.appendChild(cell);
+    });
+  });
+  // Add client dots
+  const dots = [{top:'15%',left:'70%'},{top:'30%',left:'80%'},{top:'50%',left:'60%'},{top:'65%',left:'30%'},{top:'80%',left:'20%'},{top:'20%',left:'50%'},{top:'45%',left:'85%'}];
+  const rmWrap = rmEl.parentElement;
+  rmWrap.style.position = 'relative';
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:absolute;top:0;left:0;right:0;bottom:32px;pointer-events:none;';
+  dots.forEach((d,i) => {
+    const dot = document.createElement('div');
+    dot.className = 'rm-dot';
+    dot.style.top = d.top; dot.style.left = d.left;
+    dot.title = `Client ${i+1}`;
+    overlay.appendChild(dot);
+  });
+  rmWrap.appendChild(overlay);
+}
+
+// NPL BARS
+const nplData = [
+  {year:'2019',val:9.2,type:'actual'},
+  {year:'2020',val:8.8,type:'actual'},
+  {year:'2021',val:7.9,type:'actual'},
+  {year:'2022',val:8.1,type:'actual'},
+  {year:'2023',val:8.5,type:'actual'},
+  {year:'2024',val:9.0,type:'actual'},
+  {year:'2025F',val:9.2,type:'forecast'},
+  {year:'2026F',val:10.1,type:'forecast'},
+  {year:'2027F',val:9.6,type:'forecast'},
+  {year:'Stress',val:12.3,type:'stress'}
+];
+const nplEl = document.getElementById('nplBars');
+if (nplEl) {
+  const maxVal = 13;
+  nplData.forEach(d => {
+    const wrap = document.createElement('div');
+    wrap.className = 'npl-bar-wrap';
+    const barHeight = (d.val/maxVal*100) + '%';
+    const color = d.type === 'actual' ? '#2563EB' : d.type === 'forecast' ? '#D97706' : '#DC2626';
+    const opacity = d.type === 'forecast' ? '0.75' : d.type === 'stress' ? '0.6' : '0.85';
+    wrap.innerHTML = `
+      <div class="npl-bar-val">${d.val}%</div>
+      <div class="npl-bar" style="height:0%;background:${color};opacity:${opacity};transition:height 1s ease;" data-h="${barHeight}"></div>
+      <div class="npl-bar-lbl">${d.year}</div>`;
+    nplEl.appendChild(wrap);
+  });
+  // Animate
+  const nplObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('.npl-bar').forEach(bar => {
+          setTimeout(() => { bar.style.height = bar.getAttribute('data-h'); }, 200);
+        });
+        nplObs.disconnect();
+      }
+    });
+  }, {threshold: 0.3});
+  nplObs.observe(nplEl);
+}
+
+// VARIANCE WATERFALL
+const wfEl = document.getElementById('waterfall');
+if (wfEl) {
+  const wfData = [
+    {label:'Budget',val:320,type:'base',color:'#2563EB'},
+    {label:'Price',val:-18,type:'neg',color:'#DC2626'},
+    {label:'Volume',val:-32,type:'neg',color:'#DC2626'},
+    {label:'New Prod',val:14,type:'pos',color:'#059669'},
+    {label:'FX',val:-8,type:'neg',color:'#DC2626'},
+    {label:'Other',val:4,type:'pos',color:'#059669'},
+    {label:'Actual',val:280,type:'base',color:'#059669'}
+  ];
+  const maxVal = 360;
+  const chart = document.createElement('div');
+  chart.style.cssText = 'display:flex;gap:8px;align-items:flex-end;height:150px;';
+  wfData.forEach(d => {
+    const col = document.createElement('div');
+    col.className = 'wf-col';
+    const h = Math.abs(d.val) / maxVal * 130;
+    col.innerHTML = `
+      <div class="wf-val" style="color:${d.color};font-size:10px;font-weight:700">${d.type==='neg'?'-':''}${Math.abs(d.val)}</div>
+      <div class="wf-bar" style="height:${h}px;background:${d.color};width:100%;border-radius:3px 3px 0 0;opacity:0.85"></div>
+      <div class="wf-label" style="font-size:9px;color:#6B7280">${d.label}</div>`;
+    chart.appendChild(col);
+  });
+  wfEl.appendChild(chart);
+}
+
+// MOBILE NAV
+function toggleMobileMenu() {
+  const links = document.querySelector('.nav-links');
+  if (links) {
+    const isOpen = links.style.display === 'flex';
+    links.style.cssText = isOpen ? 'display:none' : 'display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:white;padding:16px 20px;border-bottom:1px solid #E5E7EB;gap:4px;z-index:999;';
+  }
+}
+
+// ACTIVE NAV TRACKING
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+const trackNav = () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+  });
+};
+window.addEventListener('scroll', trackNav, { passive: true });
+</script>
+</body>
+</html>
